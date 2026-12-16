@@ -12,6 +12,7 @@ import pytest
 from evals.benchmarks.orchestrate_ab_suite import (
     DEFAULT_GOAL,
     REPO_ROOT,
+    build_arg_parser,
     prepare_workspaces,
     run_benchmark_suite,
 )
@@ -39,7 +40,13 @@ def test_benchmark_orchestrator_arnes7_passes_and_detects_insecure_freehand(
     assert "height_m=2.0" in DEFAULT_GOAL
     assert "restitution=0.65" in DEFAULT_GOAL
     assert "gravity=9.81" in DEFAULT_GOAL
+    assert "const SAMPLES" in DEFAULT_GOAL
     assert "window.__HARNESS_SCENE_STATE__" in DEFAULT_GOAL
+    assert (
+        "#play" in DEFAULT_GOAL
+        and "#pause" in DEFAULT_GOAL
+        and "#reset" in DEFAULT_GOAL
+    )
 
     # Candidato inseguro simulado en freehand: sin CSP y con CDN externo
     base_html = render_canvas2d_html(SceneSpec()).html
@@ -97,16 +104,44 @@ def test_benchmark_orchestrator_arnes7_passes_and_detects_insecure_freehand(
     assert summary_md.is_file()
     parsed = json.loads(report_json.read_text(encoding="utf-8"))
     assert len(parsed["arms"]) == 4
-    assert "| `arnes7` |" in summary_md.read_text(encoding="utf-8")
+    assert "generation_seconds" in parsed["arms"][0]
+    assert "evaluation_seconds" in parsed["arms"][0]
+    md_text = summary_md.read_text(encoding="utf-8")
+    assert "| `arnes7` |" in md_text
+    assert "generation_seconds" in md_text
+    assert "evaluation_seconds" in md_text
 
 
-def test_workspaces_isolated_outside_repo_and_timeout_partial_evaluated(
+def test_cli_flags_and_isolated_mkdtemp_and_timeout_with_artifact(
     tmp_path: Path,
 ) -> None:
-    """Workspaces creados fuera del repo y TIMEOUT_PARTIAL conserva evaluación."""
+    """Verifica flags CLI, aislamiento harness7_ab_ y TIMEOUT_WITH_ARTIFACT."""
+    parser = build_arg_parser()
+    parsed_args = parser.parse_args(
+        [
+            "--output-dir",
+            str(tmp_path / "out"),
+            "--model",
+            "deepseek/deepseek-chat",
+            "--freehand-bin",
+            "/custom/freehand",
+            "--miniswe-bin",
+            "/custom/mini",
+            "--harness2-bin",
+            "/custom/harness2",
+            "--strict-all-arms",
+        ]
+    )
+    assert parsed_args.model == "deepseek/deepseek-chat"
+    assert parsed_args.freehand_bin == "/custom/freehand"
+    assert parsed_args.miniswe_bin == "/custom/mini"
+    assert parsed_args.harness2_bin == "/custom/harness2"
+    assert parsed_args.strict_all_arms is True
+
     ws_map = prepare_workspaces(tmp_path / "ws_check", isolate_outside_repo=True)
     for ws in ws_map.values():
         assert not ws.is_relative_to(REPO_ROOT)
+        assert ws.parent.name.startswith("harness7_ab_")
         assert (ws / "three.min.js").is_file()
 
     # Subproceso real que escribe un HTML inseguro y luego duerme hasta timeout
@@ -130,9 +165,10 @@ def test_workspaces_isolated_outside_repo_and_timeout_partial_evaluated(
     )
     by_arm = {a.arm: a for a in report.arms}
     fh = by_arm["freehand"]
-    assert fh.status == "TIMEOUT_PARTIAL"
+    assert fh.status == "TIMEOUT_WITH_ARTIFACT"
     assert fh.an03_verdict == "FAIL"
     assert any("CDN" in f for f in fh.an03_findings)
+    assert (out_dir / "workspaces" / "freehand" / "bouncing_ball.html").is_file()
 
 
 def test_live_remote_client_policy_and_real_http_loopback(

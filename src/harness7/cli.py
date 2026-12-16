@@ -172,6 +172,7 @@ def run_task_spec(
     work_dir: Path,
     plugin_manifest_path: Path | None = None,
     pinned_manifest_hashes: dict[str, str] | None = None,
+    require_network_namespace: bool = False,
 ) -> CliRunResult:
     """
     Ejecuta una TaskSpec de extremo a extremo sobre el núcleo Arnés 7.1.5:
@@ -297,6 +298,7 @@ def run_task_spec(
             obs_priv=obs_priv,
             ver_priv=ver_priv,
             agg_priv=agg_priv,
+            require_network_namespace=require_network_namespace,
         )
 
     return _execute_file_like_task(
@@ -315,6 +317,7 @@ def run_task_spec(
         obs_priv=obs_priv,
         ver_priv=ver_priv,
         agg_priv=agg_priv,
+        require_network_namespace=require_network_namespace,
     )
 
 
@@ -335,6 +338,7 @@ def _execute_file_like_task(
     obs_priv: str,
     ver_priv: str,
     agg_priv: str,
+    require_network_namespace: bool = False,
 ) -> CliRunResult:
     base_content = str(spec.payload.get("base_content", '{"version": 1}\n'))
     target_content = str(spec.payload.get("target_content", '{"version": 2}\n'))
@@ -389,7 +393,7 @@ def _execute_file_like_task(
         run_id=ctx.run_id,
         attempt_id=1,
         private_key_hex=sup_priv,
-        require_network_namespace=False,
+        require_network_namespace=require_network_namespace,
     )
     obs = FileStateObserver(signer_id="obs-1", key_id="k-obs", private_key_hex=obs_priv)
 
@@ -504,6 +508,7 @@ def _execute_sqlite_task(
     obs_priv: str,
     ver_priv: str,
     agg_priv: str,
+    require_network_namespace: bool = False,
 ) -> CliRunResult:
     src_db = work_dir / "base.db"
     conn = sqlite3.connect(str(src_db))
@@ -574,7 +579,7 @@ def _execute_sqlite_task(
         run_id=ctx.run_id,
         attempt_id=1,
         private_key_hex=sup_priv,
-        require_network_namespace=False,
+        require_network_namespace=require_network_namespace,
     )
     obs = SqliteStateObserver(
         signer_id="obs-1", key_id="k-obs", private_key_hex=obs_priv
@@ -704,6 +709,7 @@ def _verify_and_aggregate(
     sup_priv: str,
     ver_priv: str,
     agg_priv: str,
+    require_network_namespace: bool = False,
 ) -> CliRunResult:
     plan_id = out_plan_decision.decision_id
     build_id = out_build_decision.decision_id

@@ -160,6 +160,23 @@ def test_an03_allows_js_comments_and_local_threejs_with_sha256(
         CriterionVerdict.FAIL
     )
 
+    # 4. Con protocol-relative //cdn.example.com/... -> FAIL
+    html_proto_rel = html_local_three.replace(
+        "./three.min.js", "//cdn.example.com/three.min.js"
+    )
+    assert scan_html_security(html_proto_rel, base_dir=tmp_path).verdict == (
+        CriterionVerdict.FAIL
+    )
+
+    # 5. Con URL externa en atributo HTML (href / poster) -> FAIL
+    html_ext_attr = html_local_three.replace(
+        "</head>",
+        '<link rel="stylesheet" href="https://cdn.example.com/style.css"></head>',
+    )
+    assert scan_html_security(html_ext_attr, base_dir=tmp_path).verdict == (
+        CriterionVerdict.FAIL
+    )
+
 
 @pytest.mark.parametrize("renderer", ["canvas2d", "threejs"])
 @pytest.mark.parametrize(

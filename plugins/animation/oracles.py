@@ -28,6 +28,7 @@ from harness7.store import ArtifactStore
 from plugins.animation.renderers.canvas2d import csp_sha256_token
 from plugins.animation.renderers.threejs import THREE_JS_PINNED_SHA256
 
+_URL_ATTRS = frozenset({"src", "href", "action", "data", "poster"})
 _JS_LINE_COMMENT_RE = re.compile(r"(?<!:)//[^\n]*")
 _JS_BLOCK_COMMENT_RE = re.compile(r"/\*[\s\S]*?\*/")
 _EXTERNAL_URL_RE = re.compile(
@@ -75,6 +76,7 @@ class _SecurityHtmlParser(HTMLParser):
         super().__init__(convert_charrefs=False)
         self.csp_values: list[str] = []
         self.external_script_srcs: list[str] = []
+        self.url_attributes: list[tuple[str, str, str]] = []
         self.inline_event_handlers: list[str] = []
         self.inline_scripts: list[str] = []
         self._in_script = False
@@ -85,9 +87,11 @@ class _SecurityHtmlParser(HTMLParser):
         tag_l = tag.lower()
         attr_map = {k.lower(): (v or "") for k, v in attrs}
 
-        for attr_name in attr_map:
+        for attr_name, attr_val in attr_map.items():
             if attr_name.startswith("on"):
                 self.inline_event_handlers.append(f"<{tag_l} {attr_name}=...>")
+            if attr_name in _URL_ATTRS and attr_val and tag_l != "script":
+                self.url_attributes.append((tag_l, attr_name, attr_val))
 
         if (
             tag_l == "meta"
@@ -145,11 +149,20 @@ def scan_html_security(
         if "'unsafe-eval'" in csp or "'unsafe-inline'" in script_src_directive:
             findings.append("CSP prohíbe 'unsafe-eval' y 'unsafe-inline' en script-src")
 
+    for tag_l, attr_name, attr_val in parser.url_attributes:
+        if _EXTERNAL_URL_RE.search(attr_val):
+            findings.append(
+                f"URL externa prohibida en atributo <{tag_l} {attr_name}={attr_val!r}>"
+            )
+
     for src in parser.external_script_srcs:
         if _EXTERNAL_URL_RE.search(src):
             findings.append(f"Script externo/CDN prohibido: {src!r}")
-        elif src in ("./three.min.js", "three.min.js") and (
-            "'self'" in script_src_directive
+        elif (
+            src in ("./three.min.js", "three.min.js")
+            and ".." not in src
+            and not src.startswith(("/", "\\"))
+            and "'self'" in script_src_directive
         ):
             if base_dir is not None:
                 local_three = (base_dir / "three.min.js").resolve()
@@ -229,40 +242,47 @@ def verify_visual_playwright(
             page.on("pageerror", lambda err: console_errors.append(str(err)))
 
             page.goto(html_path.resolve().as_uri(), wait_until="load")
-            initial_state: dict[str, Any] = page.evaluate(
-                "() => window.__HARNESS_SCENE_STATE__"
+            initial_state: dict[str, Any] | None = page.evaluate(
+                "() => window.__HARNESS_SCENE_STATE__ || null"
             )
 
-            page.click("#btn-play")
+            page.locator("#btn-play, #play").first.click()
             controls_verified.append("play")
             page.wait_for_timeout(350)
 
-            page.click("#btn-pause")
+            page.locator("#btn-pause, #pause").first.click()
             controls_verified.append("pause")
-            mid_state: dict[str, Any] = page.evaluate(
-                "() => window.__HARNESS_SCENE_STATE__"
+            mid_state: dict[str, Any] | None = page.evaluate(
+                "() => window.__HARNESS_SCENE_STATE__ || null"
             )
             page.screenshot(path=str(screenshot_path), full_page=False)
 
-            page.click("#btn-reset")
+            page.locator("#btn-reset, #reset").first.click()
             controls_verified.append("reset")
-            reset_state: dict[str, Any] = page.evaluate(
-                "() => window.__HARNESS_SCENE_STATE__"
+            reset_state: dict[str, Any] | None = page.evaluate(
+                "() => window.__HARNESS_SCENE_STATE__ || null"
             )
 
             raw_csp = page.evaluate("() => window.__HARNESS_CSP_VIOLATIONS__ || []")
             csp_violations = [str(v) for v in raw_csp]
 
-            init_frame, _, _ = _read_progress_metrics(initial_state)
-            mid_frame, mid_t, _ = _read_progress_metrics(mid_state)
-            reset_frame, _, reset_playing = _read_progress_metrics(reset_state)
+            if (
+                isinstance(initial_state, dict)
+                and isinstance(mid_state, dict)
+                and isinstance(reset_state, dict)
+            ):
+                init_frame, _, _ = _read_progress_metrics(initial_state)
+                mid_frame, mid_t, _ = _read_progress_metrics(mid_state)
+                reset_frame, _, reset_playing = _read_progress_metrics(reset_state)
 
-            progressed = (
-                mid_frame > init_frame
-                and mid_t > 0.0
-                and reset_frame == 0
-                and reset_playing is False
-            )
+                progressed = (
+                    mid_frame > init_frame
+                    and mid_t > 0.0
+                    and reset_frame == 0
+                    and reset_playing is False
+                )
+            else:
+                progressed = False
         finally:
             browser.close()
 

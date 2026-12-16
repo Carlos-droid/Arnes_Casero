@@ -6,6 +6,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from dataclasses import asdict, dataclass, field
@@ -63,45 +64,18 @@ ARM_NAMES: tuple[str, ...] = (
 
 DEFAULT_GOAL = (
     "Genera un archivo bouncing_ball.html autocontenido usando Three.js offline "
-    "(mediante <script src=\"./three.min.js\"></script> local con script-src 'self' "
-    "o incrustado inline con su hash SHA-256 en CSP; prohibido cualquier CDN o URL "
-    "externa) que simule en unidades SI una pelota cayendo desde height_m=2.0, "
+    'mediante <script src="./three.min.js"></script> local (prohibido cualquier '
+    "CDN o URL externa) que simule en unidades SI una pelota cayendo desde "
+    "height_m=2.0 (altura libre de la base sobre el suelo, reposo en y=0.0), "
     "restitution=0.65, gravity=9.81 m/s^2, duration_s=6.0. Incluye CSP estricta "
     "(default-src 'none'; script-src 'self' 'sha256-...'; style-src 'unsafe-inline'; "
-    "img-src data: blob:;), controles táctiles/ratón #btn-play, #btn-pause y "
-    "#btn-reset funcionales en escritorio (1280x720) y móvil (390x844), cero errores "
-    'de consola/CSP, trayectoria en `const SAMPLES = [{"t": float, "y": float, '
-    '"vy": float, "rest": bool}, ...];` y telemetría actualizada en '
-    "window.__HARNESS_SCENE_STATE__ con las claves exactas: "
-    '{"frameIndex": int, "t_s": float, "y_m": float, "vy_m_s": float, '
-    '"playing": bool, "at_rest": bool}.'
+    "img-src data: blob:;), botones táctiles/ratón #play, #pause y #reset "
+    "funcionales en escritorio (1280x720) y móvil (390x844), cero errores de "
+    "consola/CSP, trayectoria en `const SAMPLES = [...]` (array de objetos "
+    '{"t_s": float, "y_m": float, "vy_mps": float} muestreado durante los 6.0 s) '
+    "y telemetría actualizada en `window.__HARNESS_SCENE_STATE__ = "
+    "{ frameIndex, t_s, playing, height_m, velocity_mps, bounces }`."
 )
-
-DEFAULT_EXTERNAL_COMMANDS: dict[str, list[str]] = {
-    "freehand": [
-        "freehand",
-        "-p",
-        "{goal}",
-        "--provider",
-        "openai-chat",
-        "--api-base",
-        "{api_base}",
-        "--model",
-        "{model_bare}",
-        "--api-key-env",
-        "{api_key_env}",
-    ],
-    "harness2": ["harness2", "run", "--goal", "{goal}", "--cwd", "{workspace}"],
-    "mini-swe-agent": [
-        "mini",
-        "--task",
-        "{goal}",
-        "--model",
-        "{model}",
-        "--yolo",
-        "--exit-immediately",
-    ],
-}
 
 _SAMPLES_RE = re.compile(r"const\s+SAMPLES\s*=\s*(\[[\s\S]*?\]);")
 
@@ -110,8 +84,8 @@ _SAMPLES_RE = re.compile(r"const\s+SAMPLES\s*=\s*(\[[\s\S]*?\]);")
 class ArmEvaluation:
     arm: str
     status: str
-    duration_s: float
-    evaluation_s: float = 0.0
+    generation_seconds: float
+    evaluation_seconds: float = 0.0
     html_path: str | None = None
     an02_verdict: str = "SKIPPED"
     an02_reason: str = ""
@@ -134,11 +108,30 @@ class BenchmarkReport:
     arms: list[ArmEvaluation]
 
 
+def _can_use_linux_netns() -> bool:
+    """Comprueba en Linux si unshare --net --map-root-user funciona."""
+    if not sys.platform.startswith("linux"):
+        return False
+    unshare_bin = shutil.which("unshare")
+    if unshare_bin is None:
+        return False
+    try:
+        probe = subprocess.run(
+            [unshare_bin, "--net", "--map-root-user", "true"],
+            capture_output=True,
+            timeout=5.0,
+            check=False,
+        )
+        return probe.returncode == 0
+    except OSError:
+        return False
+
+
 def _extract_physics_from_html(
     html_text: str,
     scene: SceneSpec,
 ) -> PhysicsOracleResult:
-    """Extrae muestras embebidas en el HTML y las evalúa con el oráculo AN-02."""
+    """Extrae SAMPLES ({t_s, y_m, vy_mps} o {t, y, vy, rest}) y evalúa AN-02."""
     match = _SAMPLES_RE.search(html_text)
     if match is None:
         return PhysicsOracleResult(
@@ -171,12 +164,20 @@ def _extract_physics_from_html(
 
     samples: list[TrajectorySample] = []
     for item in raw_samples:
+        t_val = float(item["t_s"] if "t_s" in item else item["t"])
+        y_val = float(item["y_m"] if "y_m" in item else item["y"])
+        vy_val = float(item["vy_mps"] if "vy_mps" in item else item["vy"])
+        rest_val = bool(
+            item["rest"]
+            if "rest" in item
+            else (abs(y_val) <= 1e-3 and abs(vy_val) < 0.05)
+        )
         samples.append(
             TrajectorySample(
-                t_s=float(item["t"]),
-                y_m=float(item["y"]),
-                vy_m_s=float(item["vy"]),
-                at_rest=bool(item.get("rest", False)),
+                t_s=t_val,
+                y_m=y_val,
+                vy_m_s=vy_val,
+                at_rest=rest_val,
             )
         )
 
@@ -212,8 +213,8 @@ def prepare_workspaces(
     isolate_outside_repo: bool = True,
 ) -> dict[str, Path]:
     """
-    Crea 4 workspaces aislados (por defecto en /tmp fuera del repositorio para
-    evitar fuga de oráculos) y copia three.min.js verificado en cada uno.
+    Crea 4 workspaces aislados en tempfile.mkdtemp(prefix="harness7_ab_")
+    fuera del repositorio con únicamente three.min.js verificado por SHA-256.
     """
     if not three_asset_path.is_file():
         raise FileNotFoundError(f"Asset Three.js ausente: {three_asset_path}")
@@ -225,7 +226,7 @@ def prepare_workspaces(
         )
 
     base_parent = (
-        Path(tempfile.mkdtemp(prefix="arnes7_bench_")).resolve()
+        Path(tempfile.mkdtemp(prefix="harness7_ab_")).resolve()
         if isolate_outside_repo
         else (output_dir / "workspaces").resolve()
     )
@@ -236,6 +237,44 @@ def prepare_workspaces(
         shutil.copy2(three_asset_path, ws / "three.min.js")
         workspaces[arm] = ws
     return workspaces
+
+
+def _build_external_commands(
+    *,
+    goal: str,
+    model: str,
+    api_base: str,
+    api_key_env: str,
+    freehand_bin: str,
+    miniswe_bin: str,
+    harness2_bin: str,
+) -> dict[str, list[str]]:
+    model_bare = model.split("/")[-1]
+    return {
+        "freehand": [
+            freehand_bin,
+            "-p",
+            goal,
+            "--provider",
+            "openai-chat",
+            "--api-base",
+            api_base,
+            "--model",
+            model_bare,
+            "--api-key-env",
+            api_key_env,
+        ],
+        "harness2": [harness2_bin, "run", "--goal", goal, "--cwd", "{workspace}"],
+        "mini-swe-agent": [
+            miniswe_bin,
+            "--task",
+            goal,
+            "--model",
+            model,
+            "--yolo",
+            "--exit-immediately",
+        ],
+    }
 
 
 def _run_arnes7_arm(
@@ -280,6 +319,7 @@ def _run_arnes7_arm(
         exec_mode = ExecutionMode.SCRIPTED
         mode_note = "CORE ACCEPTED via harness7.cli"
 
+    use_netns = _can_use_linux_netns()
     spec = TaskSpec(
         campaign_id="camp-bench-arnes7",
         run_id="run-bench-arnes7",
@@ -301,6 +341,7 @@ def _run_arnes7_arm(
         work_dir=output_dir / "arnes7_runtime",
         plugin_manifest_path=ANIMATION_MANIFEST_PATH,
         pinned_manifest_hashes={"animation": manifest_sha},
+        require_network_namespace=use_netns,
     )
     if (
         cli_res.verification_report.integrity != IntegrityStatus.VALID
@@ -331,12 +372,8 @@ def _run_external_arm(
     *,
     arm: str,
     workspace: Path,
-    goal: str,
     command_template: list[str],
     timeout_seconds: float,
-    model: str,
-    api_base: str,
-    api_key_env: str,
 ) -> tuple[str, Path | None, str]:
     existing_html = workspace / "bouncing_ball.html"
     binary = command_template[0]
@@ -354,21 +391,13 @@ def _run_external_arm(
             f"Binario externo {binary!r} no instalado en PATH",
         )
 
-    model_bare = model.split("/", 1)[1] if "/" in model else model
     cmd = [
-        arg.format(
-            goal=goal,
-            workspace=str(workspace),
-            model=model,
-            model_bare=model_bare,
-            api_base=api_base,
-            api_key_env=api_key_env,
-        )
+        arg.replace("{workspace}", str(workspace))
         for arg in [resolved_bin, *command_template[1:]]
     ]
     proc_env = dict(os.environ)
     if arm == "mini-swe-agent":
-        proc_env.setdefault("MSWEA_CONFIGURED", "true")
+        proc_env["MSWEA_CONFIGURED"] = "true"
 
     try:
         proc = subprocess.run(
@@ -383,9 +412,9 @@ def _run_external_arm(
     except subprocess.TimeoutExpired:
         if existing_html.is_file():
             return (
-                "TIMEOUT_PARTIAL",
+                "TIMEOUT_WITH_ARTIFACT",
                 existing_html,
-                f"Timeout tras {timeout_seconds}s; artefacto parcial evaluado",
+                f"Timeout tras {timeout_seconds}s; artefacto evaluado",
             )
         return ("TIMEOUT", None, f"Timeout tras {timeout_seconds}s")
 
@@ -398,11 +427,20 @@ def _run_external_arm(
     return ("EXECUTED", existing_html, f"rc={proc.returncode}")
 
 
+def _archive_workspace(src_workspace: Path, dst_workspace: Path) -> None:
+    if src_workspace.resolve() == dst_workspace.resolve():
+        return
+    if dst_workspace.exists():
+        shutil.rmtree(dst_workspace)
+    shutil.copytree(src_workspace, dst_workspace)
+
+
 def evaluate_arm_html(
     *,
     arm: str,
     status: str,
-    duration_s: float,
+    generation_seconds: float,
+    workspace: Path,
     html_path: Path | None,
     notes: str,
     scene: SceneSpec,
@@ -410,28 +448,21 @@ def evaluate_arm_html(
     obs_priv: str,
     store: ArtifactStore,
 ) -> ArmEvaluation:
-    """Evalúa bouncing_ball.html con los oráculos reales AN-02..AN-05."""
+    """Archiva el workspace y evalúa bouncing_ball.html con AN-02..AN-05."""
+    archived_ws = output_dir / "workspaces" / arm
+    _archive_workspace(workspace, archived_ws)
+
     if html_path is None or not html_path.is_file():
         return ArmEvaluation(
             arm=arm,
             status=status,
-            duration_s=round(duration_s, 3),
-            evaluation_s=0.0,
+            generation_seconds=round(generation_seconds, 3),
+            evaluation_seconds=0.0,
             notes=notes,
         )
 
+    archived_html = archived_ws / html_path.name
     t_eval_start = time.monotonic()
-    # Copia artefacto al directorio de salida para trazabilidad
-    archived_dir = output_dir / "workspaces" / arm
-    archived_dir.mkdir(parents=True, exist_ok=True)
-    archived_html = archived_dir / "bouncing_ball.html"
-    if html_path.resolve() != archived_html.resolve():
-        shutil.copy2(html_path, archived_html)
-    src_three = html_path.parent / "three.min.js"
-    if src_three.is_file():
-        dst_three = archived_dir / "three.min.js"
-        if src_three.resolve() != dst_three.resolve():
-            shutil.copy2(src_three, dst_three)
 
     html_text = archived_html.read_text(encoding="utf-8")
     base_sha = raw_bytes_sha256(archived_html.read_bytes())
@@ -496,8 +527,8 @@ def evaluate_arm_html(
     return ArmEvaluation(
         arm=arm,
         status=status,
-        duration_s=round(duration_s, 3),
-        evaluation_s=round(eval_elapsed, 3),
+        generation_seconds=round(generation_seconds, 3),
+        evaluation_seconds=round(eval_elapsed, 3),
         html_path=archived_html.as_posix(),
         an02_verdict=an02.verdict.value,
         an02_reason=an02.reason,
@@ -520,14 +551,15 @@ def _render_markdown_summary(report: BenchmarkReport) -> str:
         f"- **Objetivo común:** {report.goal}",
         "",
         "| Brazo | Estado | AN-02 (Física SI) | AN-03 (HTML/CSP) | "
-        "AN-04 (1280x720) | AN-05 (390x844) | Gen (s) | Eval (s) | Notas |",
+        "AN-04 (1280x720) | AN-05 (390x844) | generation_seconds | "
+        "evaluation_seconds | Notas |",
         "|---|---|---|---|---|---|---:|---:|---|",
     ]
     for a in report.arms:
         lines.append(
             f"| `{a.arm}` | `{a.status}` | `{a.an02_verdict}` | `{a.an03_verdict}` | "
             f"`{a.an04_desktop_verdict}` | `{a.an05_mobile_verdict}` | "
-            f"{a.duration_s:.3f} | {a.evaluation_s:.3f} | {a.notes} |"
+            f"{a.generation_seconds:.3f} | {a.evaluation_seconds:.3f} | {a.notes} |"
         )
     lines.append("")
     return "\n".join(lines)
@@ -539,14 +571,20 @@ def run_benchmark_suite(
     goal: str = DEFAULT_GOAL,
     timeout_seconds: float = 120.0,
     model: str = "deepseek/deepseek-chat",
-    api_base: str = "https://api.deepseek.com/v1",
+    api_base: str | None = None,
     api_key_env: str = "DEEPSEEK_API_KEY",
     arnes7_mode: Literal["scripted", "live"] = "scripted",
+    freehand_bin: str = "freehand",
+    miniswe_bin: str = "mini",
+    harness2_bin: str = "harness2",
     external_commands: dict[str, list[str]] | None = None,
     preseeded_html: dict[str, str] | None = None,
 ) -> BenchmarkReport:
     """Orquesta la suite comparativa A/B/C/D en workspaces aislados."""
     output_dir.mkdir(parents=True, exist_ok=True)
+    effective_api_base: str = (
+        api_base or os.getenv("OPENAI_API_BASE") or "https://api.deepseek.com/v1"
+    )
     workspaces = prepare_workspaces(output_dir, isolate_outside_repo=True)
 
     if preseeded_html:
@@ -568,7 +606,15 @@ def run_benchmark_suite(
     )
     obs_priv, _ = generate_ed25519_keypair_hex()
     store = ArtifactStore(output_dir / "artifacts")
-    cmds = dict(DEFAULT_EXTERNAL_COMMANDS)
+    cmds = _build_external_commands(
+        goal=goal,
+        model=model,
+        api_base=effective_api_base,
+        api_key_env=api_key_env,
+        freehand_bin=freehand_bin,
+        miniswe_bin=miniswe_bin,
+        harness2_bin=harness2_bin,
+    )
     if external_commands:
         cmds.update(external_commands)
 
@@ -583,7 +629,7 @@ def run_benchmark_suite(
                 goal=goal,
                 arnes7_mode=arnes7_mode,
                 model=model,
-                api_base=api_base,
+                api_base=effective_api_base,
                 api_key_env=api_key_env,
                 timeout_seconds=timeout_seconds,
             )
@@ -591,18 +637,15 @@ def run_benchmark_suite(
             status, html_path, notes = _run_external_arm(
                 arm=arm,
                 workspace=workspaces[arm],
-                goal=goal,
                 command_template=cmds[arm],
                 timeout_seconds=timeout_seconds,
-                model=model,
-                api_base=api_base,
-                api_key_env=api_key_env,
             )
-        elapsed = time.monotonic() - t0
+        gen_elapsed = time.monotonic() - t0
         ev = evaluate_arm_html(
             arm=arm,
             status=status,
-            duration_s=elapsed,
+            generation_seconds=gen_elapsed,
+            workspace=workspaces[arm],
             html_path=html_path,
             notes=notes,
             scene=scene,
@@ -639,7 +682,7 @@ def run_benchmark_suite(
     return report
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Orquestador de benchmark comparativo A/B/C/D (Arnés 7.1.5)"
     )
@@ -663,7 +706,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--api-base",
         type=str,
-        default="https://api.deepseek.com/v1",
+        default=None,
     )
     parser.add_argument(
         "--api-key-env",
@@ -675,11 +718,21 @@ def main(argv: list[str] | None = None) -> int:
         choices=("scripted", "live"),
         default="scripted",
     )
+    parser.add_argument("--freehand-bin", type=str, default="freehand")
+    parser.add_argument("--miniswe-bin", type=str, default="mini")
+    parser.add_argument("--harness2-bin", type=str, default="harness2")
     parser.add_argument(
+        "--strict-all-arms",
         "--strict-exit",
+        dest="strict_all_arms",
         action="store_true",
         help="Devuelve exit 1 si algún brazo ejecutado no acredita los 4 criterios.",
     )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_arg_parser()
     args = parser.parse_args(argv)
 
     report = run_benchmark_suite(
@@ -689,6 +742,9 @@ def main(argv: list[str] | None = None) -> int:
         api_base=args.api_base,
         api_key_env=args.api_key_env,
         arnes7_mode=args.arnes7_mode,
+        freehand_bin=args.freehand_bin,
+        miniswe_bin=args.miniswe_bin,
+        harness2_bin=args.harness2_bin,
     )
     print(f"Benchmark completado. Informe: {args.output_dir / 'benchmark_report.json'}")
 
@@ -700,7 +756,7 @@ def main(argv: list[str] | None = None) -> int:
             and a.an05_mobile_verdict == "PASS"
         )
 
-    if args.strict_exit:
+    if args.strict_all_arms:
         executed_arms = [a for a in report.arms if a.status != "SKIPPED_NOT_INSTALLED"]
         return (
             0 if executed_arms and all(_arm_all_pass(a) for a in executed_arms) else 1
