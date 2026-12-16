@@ -2,6 +2,12 @@
 
 Registro cronológico de cambios, mejoras y correcciones del proyecto.
 
+## [Benchmark v4 FINAL] - 2026-12-16 — `exp04-live` en CachyOS
+
+### Added
+- Informe [BENCHMARK_CACHYOS_V4_FINAL_2026-12-16.md](BENCHMARK_CACHYOS_V4_FINAL_2026-12-16.md) con la corrida final `exp04-live` (commit `f3e3fce`, Arnés 7.1.5 `live`, DeepSeek, 300 s): tabla final, 3/4 de `arnes7`, 4/4 de `mini-swe-agent` y comparativa exp03 → exp04.
+- Copias crudas en [reports/2026-12-16-exp04-live/](reports/2026-12-16-exp04-live/): [COMPARATIVA_FINAL.md](reports/2026-12-16-exp04-live/COMPARATIVA_FINAL.md) y [benchmark_report.json](reports/2026-12-16-exp04-live/benchmark_report.json).
+
 ## [Benchmark v3 LIVE_LOOP] - 2026-12-16 — Bucle cerrado `LIVE_REMOTE` en CachyOS
 
 ### Added
