@@ -60,6 +60,7 @@ from harness7.oracles.core_oracles import (
 from harness7.oracles.g02 import G02_ORACLE_ID, G02_ORACLE_VERSION
 from harness7.plugins import PluginLoader
 from harness7.policy import PolicyEngine, ToolSpec
+from harness7.runtime_env import detect_runtime_environment
 from harness7.store import ArtifactStore
 from harness7.supervisor import ExecutionSupervisor
 from harness7.verifier import CatalogRequirement, SemanticVerifier
@@ -913,8 +914,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--work-dir", type=Path, required=True)
     parser.add_argument("--plugin-manifest", type=Path, default=None)
     parser.add_argument("--manifest-sha256", type=str, default=None)
+    parser.add_argument(
+        "--runtime",
+        choices=("auto", "antigravity", "api"),
+        default="auto",
+        help="Entorno de ejecución: auto, antigravity (omite API externa) o api.",
+    )
     args = parser.parse_args(argv)
 
+    runtime_info = detect_runtime_environment(mode=args.runtime)
     spec = TaskSpec.model_validate_json(args.task_spec.read_text(encoding="utf-8"))
     pinned: dict[str, str] = {}
     if args.plugin_manifest is not None and args.manifest_sha256 is not None:
@@ -930,6 +938,8 @@ def main(argv: list[str] | None = None) -> int:
     summary = {
         "run_id": result.run_id,
         "profile_id": result.profile_id,
+        "runtime_host": runtime_info.host.value,
+        "skip_direct_api": runtime_info.skip_direct_api,
         "integrity": result.verification_report.integrity.value,
         "core": result.campaign_report.core.value,
         "live": result.campaign_report.live.value,

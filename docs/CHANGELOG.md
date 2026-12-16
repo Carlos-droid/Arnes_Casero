@@ -2,6 +2,14 @@
 
 Registro cronológico de cambios, mejoras y correcciones del proyecto.
 
+## [Fase 5 — Antigravity Host, AgentFixer y Plugin `comic`] - 2026-12-16
+
+### Added
+- Detector de entorno [runtime_env.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/runtime_env.py) (`ANTIGRAVITY_HOST` vs `STANDALONE_API`) y flag `--runtime auto|antigravity|api` en [cli.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/cli.py) para ejecutar el arnés completo dentro de Antigravity omitiendo llamadas API externas (`skip_direct_api=True`).
+- Módulo [agentfixer.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/agentfixer.py) inspirado en `arXiv:2603.29848v1` (detección → causa raíz → *fix recommendations* `advisory_only`) integrado con `LearningRegistry` (`L-01`).
+- Plugin `plugins/comic/` ([manifest.json](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/plugins/comic/manifest.json), [schema.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/plugins/comic/schema.py), [oracles.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/plugins/comic/oracles.py)) con oráculos deterministas `CM-01`, `CM-02` y `CM-03`.
+- Suite de aceptación [test_antigravity_comic_agentfixer.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/tests/acceptance/test_antigravity_comic_agentfixer.py).
+
 ## [Benchmark v4 FINAL] - 2026-12-16 — `exp04-live` en CachyOS
 
 ### Added

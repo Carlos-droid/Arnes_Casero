@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "plugin_id": "comic",
+  "version": "1.0.0",
+  "application_id": "comic",
+  "profile_id": "comic",
+  "allowed_data_classes": [
+    "public",
+    "internal"
+  ],
+  "tools": [
+    {
+      "name": "comic.assemble",
+      "version": "1.0.0",
+      "operation": "WRITE",
+      "resource_class": "FILE",
+      "idempotent": true,
+      "allowed_phases": [
+        "BUILD"
+      ]
+    },
+    {
+      "name": "comic.validate",
+      "version": "1.0.0",
+      "operation": "VALIDATE",
+      "resource_class": "FILE",
+      "idempotent": true,
+      "allowed_phases": [
+        "VERIFY"
+      ]
+    }
+  ],
+  "assets_sha256": {},
+  "can_modify_trust_policy": false,
+  "can_modify_acceptance_catalog": false
+}
