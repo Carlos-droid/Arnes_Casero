@@ -1,0 +1,177 @@
+{
+  "$defs": {
+    "CoverageEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregate_verdict": {
+          "$ref": "#/$defs/CriterionVerdict"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "completed_trials": {
+          "title": "Completed Trials",
+          "type": "integer"
+        },
+        "criterion_id": {
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "report_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Report Ids",
+          "type": "array"
+        },
+        "required_trials": {
+          "title": "Required Trials",
+          "type": "integer"
+        },
+        "variant_id": {
+          "title": "Variant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "profile_id",
+        "case_id",
+        "criterion_id",
+        "variant_id",
+        "required_trials",
+        "completed_trials",
+        "aggregate_verdict",
+        "report_ids"
+      ],
+      "title": "CoverageEntry",
+      "type": "object"
+    },
+    "CriterionVerdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NO_EVIDENCE",
+        "NOT_APPLICABLE"
+      ],
+      "title": "CriterionVerdict",
+      "type": "string"
+    },
+    "LevelDecision": {
+      "enum": [
+        "ACCEPTED",
+        "BLOCKED",
+        "INSUFFICIENT"
+      ],
+      "title": "LevelDecision",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "aggregator_id": {
+      "title": "Aggregator Id",
+      "type": "string"
+    },
+    "aggregator_sha256": {
+      "title": "Aggregator Sha256",
+      "type": "string"
+    },
+    "campaign_id": {
+      "title": "Campaign Id",
+      "type": "string"
+    },
+    "campaign_report_id": {
+      "title": "Campaign Report Id",
+      "type": "string"
+    },
+    "catalog_sha256": {
+      "title": "Catalog Sha256",
+      "type": "string"
+    },
+    "core": {
+      "$ref": "#/$defs/LevelDecision"
+    },
+    "coverage": {
+      "items": {
+        "$ref": "#/$defs/CoverageEntry"
+      },
+      "title": "Coverage",
+      "type": "array"
+    },
+    "decided_at": {
+      "title": "Decided At",
+      "type": "string"
+    },
+    "evaluation_instant": {
+      "title": "Evaluation Instant",
+      "type": "string"
+    },
+    "failure_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Failure Ids",
+      "type": "array"
+    },
+    "harness_revision": {
+      "title": "Harness Revision",
+      "type": "string"
+    },
+    "live": {
+      "$ref": "#/$defs/LevelDecision"
+    },
+    "report_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Report Ids",
+      "type": "array"
+    },
+    "required_profiles": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Required Profiles",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "signature_hex": {
+      "title": "Signature Hex",
+      "type": "string"
+    },
+    "trust_policy_sha256": {
+      "title": "Trust Policy Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "campaign_report_id",
+    "campaign_id",
+    "harness_revision",
+    "catalog_sha256",
+    "trust_policy_sha256",
+    "aggregator_id",
+    "aggregator_sha256",
+    "decided_at",
+    "evaluation_instant",
+    "required_profiles",
+    "report_ids",
+    "failure_ids",
+    "coverage",
+    "core",
+    "live",
+    "signature_hex"
+  ],
+  "title": "CampaignReport",
+  "type": "object"
+}

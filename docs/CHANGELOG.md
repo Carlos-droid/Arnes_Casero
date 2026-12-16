@@ -1,0 +1,40 @@
+# Changelog — Arnés 7.1.5
+
+Registro cronológico de cambios, mejoras y correcciones del proyecto.
+
+## [Fase 3] - 2026-12-12 — Cargador de Plugins, CLI y Plugin `animation`
+
+### Added
+- Contratos `VisualObservation`, `PluginToolDeclaration`, `PluginManifest` y `TaskSpec` en [contracts.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/contracts.py) y 22 esquemas JSON Schema 2020-12 vía [gen_schemas.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/scripts/gen_schemas.py).
+- Cargador seguro de plugins [plugins.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/plugins.py) con verificación SHA-256 de manifiesto y assets, `allowed_data_classes` y aislamiento por `application_id`.
+- CLI ejecutable [cli.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/cli.py) para ejecutar `TaskSpec` de extremo a extremo sobre `files-json`, `sqlite-row` y `animation`.
+- Plugin `plugins/animation/`: [manifest.json](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/plugins/animation/manifest.json), [schema.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/plugins/animation/schema.py), [physics.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/plugins/animation/physics.py), bundle local verificado `assets/three.min.js` + `MANIFEST.sha256`, renderers [canvas2d.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/plugins/animation/renderers/canvas2d.py) y [threejs.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/plugins/animation/renderers/threejs.py) con CSP estricta, y [oracles.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/plugins/animation/oracles.py) (escáner HTML/CSP `AN-03` y verificación visual Playwright `AN-04`/`AN-05` con `--use-gl=angle --use-angle=swiftshader`).
+- Suites reales [test_animation_visual.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/tests/visual/test_animation_visual.py) y [test_phase3_plugins_cli.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/tests/acceptance/test_phase3_plugins_cli.py).
+- Suite de benchmark comparativo A/B/C/D en [orchestrate_ab_suite.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/evals/benchmarks/orchestrate_ab_suite.py), integración real en [test_benchmark_orchestrator.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/tests/integration/test_benchmark_orchestrator.py) y guía [BENCHMARK_CACHYOS.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/BENCHMARK_CACHYOS.md).
+
+## [Fase 2] - 2026-12-12 — Cierre completo de CORE (`files-json` y `sqlite-row`)
+
+### Added
+- Especificación formal del núcleo en [SPEC_ARNES_7_1_5.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/SPEC_ARNES_7_1_5.md).
+- Nuevos `ArtifactKind` y modelos Pydantic v2 estrictos (`AuditLogSnapshot`, `RuntimeSnapshot`, `ReconciliationRecord`, `RegressionRecord`) en [contracts.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/contracts.py), ampliando [gen_schemas.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/scripts/gen_schemas.py) a 19 JSON Schema 2020-12.
+- Adaptadores reales y observadores independientes Ed25519: [files.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/adapters/files.py) (`file-bytes/1`) y [sqlite.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/adapters/sqlite.py) (`sqlite-row/1`).
+- Herramientas SQLite restringidas (`sqlite.read_projection`, `sqlite.mutate_rows`) en [worker.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/worker.py) con bloqueo de `ATTACH`/`PRAGMA`/DDL/multi-statement y escrituras fuera de `BUILD`.
+- Emisor de evidencia sin autoridad de decisión en [evidence.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/evidence.py).
+- Aprendizaje gobernado (`LearningRegistry`, casos en `evals/regressions/` y `error_memory.json` estrictamente `advisory_only`) en [learning.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/learning.py).
+- 14 oráculos deterministas CORE (`G-01`, `G-03`, `G-04`, `G-04b`, `G-05`, `G-06a`, `O-01`, `O-02`, `E2E-01`, `R-01`, `R-02`, `R-03`, `S-01`, `L-01`) en [core_oracles.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/oracles/core_oracles.py), integrados en [verifier.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/verifier.py).
+- Suites reales sin mocks: [test_core_e2e_integration.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/tests/integration/test_core_e2e_integration.py) y [test_sandbox_security.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/tests/security/test_sandbox_security.py) (36 tests en verde).
+
+### Changed
+- Validación de `db_path` anti-escape y whitelist para `DATABASE` en [policy.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/policy.py).
+- Exportadores firmados `export_audit_snapshot`, `export_runtime_snapshot` y `export_reconciliation_record` en [controller.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/controller.py).
+
+## [Fase 1] - 2026-12-12 — Estructura inicial y módulos base
+
+### Added
+- Estructura de repositorio generada con `script_de_empaquetado_e_inicializaci_n.py`, [pyproject.toml](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/pyproject.toml) y [AGENTS.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/AGENTS.md).
+- Reubicación de los módulos principales (`aggregator.py`, `controller.py`, `policy.py`, `promotion.py`, `recovery.py`, `supervisor.py`, `verifier.py`, `worker.py`) y suites de aceptación/contrato.
+- Implementación de módulos base: [crypto.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/crypto.py), [contracts.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/contracts.py), [file_bytes.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/canonical/file_bytes.py), [sqlite_row.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/canonical/sqlite_row.py), [store.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/store.py), [acceptance.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/acceptance.py), [g02.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/oracles/g02.py) y [gen_schemas.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/scripts/gen_schemas.py).
+
+### Fixed
+- Compatibilidad multiplataforma Windows/Linux para `resource.setrlimit`, `os.killpg` y `os.fsync` de directorios en `worker.py`, `supervisor.py` y `promotion.py`.
+- Ajustes de tipado estricto y configuración `pythonpath` en `pyproject.toml` (26 tests en verde).

@@ -1,0 +1,28 @@
+# Repositorio de Documentación — Arnés 7.1.5
+
+Centro de documentación versionado del proyecto para registrar cambios, mejoras, correcciones, planes técnicos y walkthroughs verificados.
+
+## Estado Actual del Proyecto
+- **Fase 1 (Estructura y núcleo base):** Completada (15 esquemas, 26 tests).
+- **Fase 2 (Cierre completo CORE `files-json` y `sqlite-row`):** Completada (19 esquemas, 15 oráculos CORE, 36 tests, `CampaignReport` `CORE=ACCEPTED` / `LIVE=INSUFFICIENT`).
+- **Fase 3 (Cargador de plugins, CLI y plugin `animation`):** Completada (22 esquemas, 43 archivos tipados en `mypy --strict`, **45 tests en verde** incluyendo Playwright Chromium desktop `1280x720` y móvil `390x844` con WebGL por software).
+
+## Estructura
+
+| Carpeta / Archivo | Propósito |
+|---|---|
+| [SPEC_ARNES_7_1_5.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/SPEC_ARNES_7_1_5.md) | Especificación técnica del núcleo CORE (`files-json` y `sqlite-row`). |
+| [BENCHMARK_CACHYOS.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/BENCHMARK_CACHYOS.md) | Guía de despliegue y ejecución de la suite comparativa A/B/C/D en Linux CachyOS. |
+| [ANTIGRAVITY_HANDOFF.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/ANTIGRAVITY_HANDOFF.md) | Guía de arranque y puerta de calidad obligatoria. |
+| [CHANGELOG.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/CHANGELOG.md) | Historial cronológico de cambios, mejoras y correcciones. |
+| [walkthroughs/](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/walkthroughs/README.md) | Walkthroughs detallados por fase o hito con evidencia de validación. |
+| [improvements/](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/improvements/README.md) | Registro y plantilla de mejoras de arquitectura, rendimiento o DX. |
+| [fixes/](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/fixes/README.md) | Registro de correcciones de fallos y enlace a su regresión ejecutable (`evals/regressions/`). |
+| [plans/](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/plans/README.md) | Planes técnicos aprobados antes de cada fase de implementación. |
+
+## Convenciones de Registro
+
+1. **Todo cambio verificado** se anota en [CHANGELOG.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/CHANGELOG.md) bajo `Added`, `Changed` o `Fixed`.
+2. **Cada fallo corregido** debe documentarse en `docs/fixes/` e incluir referencia a su caso de regresión ejecutable (Regla 5 de [AGENTS.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/AGENTS.md)).
+3. **Cada fase o entrega** genera un documento en `docs/walkthroughs/` con archivos modificados y resultados reales de `ruff`, `black --check`, `mypy --strict` y `pytest -q`.
+4. Usar formato de nombre `YYYY-MM-DD-titulo-kebab-case.md` para nuevos archivos en `walkthroughs/`, `improvements/`, `fixes/` y `plans/`.

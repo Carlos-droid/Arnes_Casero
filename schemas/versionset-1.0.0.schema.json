@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "catalog_sha256": {
+      "title": "Catalog Sha256",
+      "type": "string"
+    },
+    "fixtures_sha256": {
+      "title": "Fixtures Sha256",
+      "type": "string"
+    },
+    "harness_revision": {
+      "title": "Harness Revision",
+      "type": "string"
+    },
+    "policy_sha256": {
+      "title": "Policy Sha256",
+      "type": "string"
+    },
+    "suite_sha256": {
+      "title": "Suite Sha256",
+      "type": "string"
+    },
+    "trust_policy_sha256": {
+      "title": "Trust Policy Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "policy_sha256",
+    "catalog_sha256",
+    "trust_policy_sha256",
+    "fixtures_sha256",
+    "suite_sha256",
+    "harness_revision"
+  ],
+  "title": "VersionSet",
+  "type": "object"
+}

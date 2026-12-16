@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "plugin_id": "animation",
+  "version": "1.0.0",
+  "application_id": "animation",
+  "profile_id": "animation",
+  "allowed_data_classes": [
+    "public",
+    "internal"
+  ],
+  "tools": [
+    {
+      "name": "animation.render",
+      "version": "1.0.0",
+      "operation": "WRITE",
+      "resource_class": "ANIMATION",
+      "idempotent": true,
+      "allowed_phases": [
+        "BUILD"
+      ]
+    },
+    {
+      "name": "animation.validate",
+      "version": "1.0.0",
+      "operation": "VALIDATE",
+      "resource_class": "ANIMATION",
+      "idempotent": true,
+      "allowed_phases": [
+        "VERIFY"
+      ]
+    }
+  ],
+  "assets_sha256": {
+    "assets/three.min.js": "f34446bf875b5fb0dcd93819ffe1d9e182d46634ee855f5d904c6c4ac7cdbc95"
+  },
+  "can_modify_trust_policy": false,
+  "can_modify_acceptance_catalog": false
+}

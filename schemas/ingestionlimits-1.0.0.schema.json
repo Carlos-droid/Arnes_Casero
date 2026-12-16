@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "max_array_items": {
+      "default": 10000,
+      "title": "Max Array Items",
+      "type": "integer"
+    },
+    "max_artifact_bytes": {
+      "default": 10000000,
+      "title": "Max Artifact Bytes",
+      "type": "integer"
+    },
+    "max_bundle_bytes": {
+      "default": 5000000,
+      "title": "Max Bundle Bytes",
+      "type": "integer"
+    },
+    "max_json_depth": {
+      "default": 32,
+      "title": "Max Json Depth",
+      "type": "integer"
+    },
+    "max_parse_seconds": {
+      "default": 5.0,
+      "title": "Max Parse Seconds",
+      "type": "number"
+    }
+  },
+  "title": "IngestionLimits",
+  "type": "object"
+}

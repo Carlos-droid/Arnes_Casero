@@ -1,0 +1,176 @@
+{
+  "$defs": {
+    "ArtifactKind": {
+      "enum": [
+        "CONTROLLER_DECISION",
+        "EXECUTOR_LEDGER",
+        "STATE_OBSERVATION",
+        "EVIDENCE_BUNDLE",
+        "VERIFICATION_REPORT",
+        "VERIFICATION_FAILURE",
+        "CAMPAIGN_REPORT",
+        "APPROVAL",
+        "APPROVAL_RECORD",
+        "PROMOTION_RESULT",
+        "INFERENCE_TRACE",
+        "AUDIT_LOG_SNAPSHOT",
+        "RUNTIME_SNAPSHOT",
+        "RECONCILIATION_RECORD",
+        "REGRESSION_RECORD",
+        "VISUAL_OBSERVATION"
+      ],
+      "title": "ArtifactKind",
+      "type": "string"
+    },
+    "IngestionLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_array_items": {
+          "default": 10000,
+          "title": "Max Array Items",
+          "type": "integer"
+        },
+        "max_artifact_bytes": {
+          "default": 10000000,
+          "title": "Max Artifact Bytes",
+          "type": "integer"
+        },
+        "max_bundle_bytes": {
+          "default": 5000000,
+          "title": "Max Bundle Bytes",
+          "type": "integer"
+        },
+        "max_json_depth": {
+          "default": 32,
+          "title": "Max Json Depth",
+          "type": "integer"
+        },
+        "max_parse_seconds": {
+          "default": 5.0,
+          "title": "Max Parse Seconds",
+          "type": "number"
+        }
+      },
+      "title": "IngestionLimits",
+      "type": "object"
+    },
+    "SignerEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_artifact_kinds": {
+          "items": {
+            "$ref": "#/$defs/ArtifactKind"
+          },
+          "title": "Allowed Artifact Kinds",
+          "type": "array"
+        },
+        "key_id": {
+          "title": "Key Id",
+          "type": "string"
+        },
+        "public_key_hex": {
+          "title": "Public Key Hex",
+          "type": "string"
+        },
+        "revoked_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revoked At"
+        },
+        "role": {
+          "$ref": "#/$defs/SignerRole"
+        },
+        "signer_id": {
+          "title": "Signer Id",
+          "type": "string"
+        },
+        "valid_from": {
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        }
+      },
+      "required": [
+        "signer_id",
+        "key_id",
+        "role",
+        "public_key_hex",
+        "allowed_artifact_kinds",
+        "valid_from"
+      ],
+      "title": "SignerEntry",
+      "type": "object"
+    },
+    "SignerRole": {
+      "enum": [
+        "CONTROLLER",
+        "EXECUTION_SUPERVISOR",
+        "STATE_OBSERVER",
+        "INDEPENDENT_OBSERVER",
+        "TRUSTED_VERIFIER",
+        "CAMPAIGN_AGGREGATOR",
+        "REVIEW_AUTHORITY",
+        "PROMOTION_GATE",
+        "PROMOTION_AUTHORITY",
+        "INFERENCE_ADAPTER"
+      ],
+      "title": "SignerRole",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "allowed_stores": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed Stores",
+      "type": "array"
+    },
+    "ingestion_limits": {
+      "$ref": "#/$defs/IngestionLimits"
+    },
+    "policy_id": {
+      "title": "Policy Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "signers": {
+      "items": {
+        "$ref": "#/$defs/SignerEntry"
+      },
+      "title": "Signers",
+      "type": "array"
+    }
+  },
+  "required": [
+    "policy_id",
+    "allowed_stores",
+    "signers"
+  ],
+  "title": "TrustPolicy",
+  "type": "object"
+}
