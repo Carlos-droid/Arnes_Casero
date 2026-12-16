@@ -2,6 +2,13 @@
 
 Registro cronológico de cambios, mejoras y correcciones del proyecto.
 
+## [Fase 4] - 2026-12-16 — Bucle Cerrado `LIVE_REMOTE` y Sellado Determinista de CSP
+
+### Added
+- `seal_html_csp` en [oracles.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/plugins/animation/oracles.py) para sellar deterministamente hashes SHA-256 de CSP sobre scripts inline.
+- Ejecutor de bucle cerrado `LiveAnimationRunner` (`PLAN -> BUILD -> VERIFY -> return -> BUILD`) en [live_agent.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/live_agent.py), conectado a `--arnes7-mode live` en [orchestrate_ab_suite.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/evals/benchmarks/orchestrate_ab_suite.py).
+- Prueba de integración real sin mocks [test_live_closed_loop.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/tests/integration/test_live_closed_loop.py) acreditando recuperación guiada por oráculos y `CampaignReport` con `core = ACCEPTED` y `live = ACCEPTED`.
+
 ## [Benchmark v2 LIVE] - 2026-12-16 — Arnés 7.1.5 live + DeepSeek en CachyOS
 
 ### Added

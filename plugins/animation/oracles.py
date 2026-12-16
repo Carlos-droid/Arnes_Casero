@@ -120,6 +120,40 @@ class _SecurityHtmlParser(HTMLParser):
             self._script_has_src = False
 
 
+_INLINE_SCRIPT_RE = re.compile(
+    r"<script(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)</script>",
+    re.IGNORECASE,
+)
+_CSP_META_RE = re.compile(
+    r'<meta\s+[^>]*http-equiv=["\']Content-Security-Policy["\'][^>]*>',
+    re.IGNORECASE,
+)
+
+
+def seal_html_csp(html_doc: str) -> str:
+    """
+    Calcula deterministamente los hashes SHA-256 de los <script> inline y
+    actualiza (o inserta en <head>) la meta Content-Security-Policy estricta.
+    No elimina CDNs, eval ni manejadores on*; AN-03 los sigue bloqueando.
+    """
+    hashes = [
+        csp_sha256_token(match.group(1))
+        for match in _INLINE_SCRIPT_RE.finditer(html_doc)
+    ]
+    script_src = " ".join(["'self'", *hashes])
+    csp = (
+        f"default-src 'none'; script-src {script_src}; "
+        "style-src 'unsafe-inline'; img-src data: blob:;"
+    )
+    meta_tag = f'<meta http-equiv="Content-Security-Policy" content="{csp}">'
+    if _CSP_META_RE.search(html_doc):
+        return _CSP_META_RE.sub(lambda _: meta_tag, html_doc, count=1)
+    head_re = re.compile(r"<head[^>]*>", re.IGNORECASE)
+    if head_re.search(html_doc):
+        return head_re.sub(lambda m: f"{m.group(0)}\n{meta_tag}", html_doc, count=1)
+    return f"{meta_tag}\n{html_doc}"
+
+
 def scan_html_security(
     html_doc: str,
     *,

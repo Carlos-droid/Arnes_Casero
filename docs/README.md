@@ -5,7 +5,8 @@ Centro de documentación versionado del proyecto para registrar cambios, mejoras
 ## Estado Actual del Proyecto
 - **Fase 1 (Estructura y núcleo base):** Completada (15 esquemas, 26 tests).
 - **Fase 2 (Cierre completo CORE `files-json` y `sqlite-row`):** Completada (19 esquemas, 15 oráculos CORE, 36 tests, `CampaignReport` `CORE=ACCEPTED` / `LIVE=INSUFFICIENT`).
-- **Fase 3 (Cargador de plugins, CLI y plugin `animation`):** Completada (22 esquemas, 43 archivos tipados en `mypy --strict`, **45 tests en verde** incluyendo Playwright Chromium desktop `1280x720` y móvil `390x844` con WebGL por software).
+- **Fase 3 (Cargador de plugins, CLI y plugin `animation`):** Completada (22 esquemas, 43 archivos tipados en `mypy --strict`, 45 tests en verde incluyendo Playwright Chromium desktop `1280x720` y móvil `390x844` con WebGL por software).
+- **Fase 4 (Bucle cerrado `LIVE_REMOTE` y sellado determinista CSP):** Completada (`LiveAnimationRunner` con `PLAN -> BUILD -> VERIFY -> return -> BUILD`, `seal_html_csp`, `CampaignReport` con `CORE=ACCEPTED` y `LIVE=ACCEPTED`, **50 tests en verde** en 50 archivos bajo `mypy --strict`). Ver [2026-12-16-fase-4-live-closed-loop.md](walkthroughs/2026-12-16-fase-4-live-closed-loop.md).
 - **Benchmark comparativo A/B/C/D (2026-12-16):** ejecutado en CachyOS con DeepSeek; resultados, tasas de éxito, hallazgos y diagnóstico del testbed en [BENCHMARK_CACHYOS_RESULTADOS_2026-12-16.md](BENCHMARK_CACHYOS_RESULTADOS_2026-12-16.md).
 - **Benchmark v2 LIVE (2026-12-16):** corrida con Arnés 7.1.5 en modo `live`, DeepSeek, workspaces en `/tmp` y timeout de 300 s; resultados y diagnóstico en [BENCHMARK_CACHYOS_V2_LIVE_RESULTADOS_2026-12-16.md](BENCHMARK_CACHYOS_V2_LIVE_RESULTADOS_2026-12-16.md), con los informes crudos en [reports/](reports/README.md).
 

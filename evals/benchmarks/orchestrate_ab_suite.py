@@ -13,12 +13,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
-from harness7.adapters.llm_remote import (
-    OpenAICompatibleClient,
-    RemoteLLMConfig,
-    RemoteLLMError,
-    extract_html_document,
-)
+from harness7.adapters.llm_remote import RemoteLLMConfig
 from harness7.canonical.file_bytes import raw_bytes_sha256
 from harness7.cli import run_task_spec
 from harness7.contracts import (
@@ -34,6 +29,7 @@ from harness7.crypto import (
     sha256_hex,
     utc_now_z,
 )
+from harness7.live_agent import LiveAnimationRunner
 from harness7.store import ArtifactStore
 from plugins.animation.oracles import (
     scan_html_security,
@@ -288,38 +284,46 @@ def _run_arnes7_arm(
     api_base: str,
     api_key_env: str,
     timeout_seconds: float,
+    max_live_attempts: int = 3,
 ) -> tuple[str, Path | None, str]:
     manifest_sha = sha256_hex(ANIMATION_MANIFEST_PATH.read_bytes())
+    use_netns = _can_use_linux_netns()
 
     if arnes7_mode == "live":
-        client = OpenAICompatibleClient(
-            RemoteLLMConfig(
+        runner = LiveAnimationRunner(
+            llm_config=RemoteLLMConfig(
                 model=model,
                 api_base=api_base,
                 api_key_env=api_key_env,
                 timeout_seconds=timeout_seconds,
-            )
+            ),
+            plugin_manifest_path=ANIMATION_MANIFEST_PATH,
+            pinned_manifest_sha256=manifest_sha,
+            max_attempts=max_live_attempts,
+            require_network_namespace=use_netns,
         )
-        try:
-            resp = client.complete(
-                system_prompt=(
-                    "Devuelve únicamente el documento HTML completo para "
-                    "bouncing_ball.html cumpliendo exactamente el enunciado."
-                ),
-                user_prompt=goal,
-                data_class=DataClass.INTERNAL,
+        live_res = runner.run(
+            campaign_id="camp-bench-arnes7-live",
+            run_id="run-bench-arnes7-live",
+            goal=goal,
+            work_dir=output_dir / "arnes7_live_runtime",
+        )
+        if live_res.html_path is None or not live_res.html_path.is_file():
+            return (
+                "FAILED_LIVE_LOOP",
+                None,
+                f"LIVE_REMOTE ({model}) sin artefacto "
+                f"tras {live_res.attempts} intentos",
             )
-            target_html = extract_html_document(resp.content)
-        except RemoteLLMError as exc:
-            return ("FAILED_LIVE_LLM", None, str(exc))
-        exec_mode = ExecutionMode.LIVE_REMOTE
-        mode_note = f"LIVE_REMOTE ({resp.model}) via harness7.cli"
-    else:
-        target_html = render_threejs_html(scene).html
-        exec_mode = ExecutionMode.SCRIPTED
-        mode_note = "CORE ACCEPTED via harness7.cli"
+        dest_html = workspace / "bouncing_ball.html"
+        shutil.copy2(live_res.html_path, dest_html)
+        note = (
+            f"LIVE_REMOTE closed-loop ({model}, attempts={live_res.attempts}, "
+            f"returns={live_res.verify_returns}, passed={live_res.passed_all})"
+        )
+        return ("EXECUTED", dest_html, note)
 
-    use_netns = _can_use_linux_netns()
+    target_html = render_threejs_html(scene).html
     spec = TaskSpec(
         campaign_id="camp-bench-arnes7",
         run_id="run-bench-arnes7",
@@ -328,7 +332,7 @@ def _run_arnes7_arm(
         application_id="animation",
         profile_id="animation",
         data_class=DataClass.INTERNAL,
-        mode=exec_mode,
+        mode=ExecutionMode.SCRIPTED,
         target_resource="bouncing_ball.html",
         payload={
             "base_content": "<!-- benchmark base -->\n",
@@ -356,7 +360,7 @@ def _run_arnes7_arm(
 
     dest_html = workspace / "bouncing_ball.html"
     shutil.copy2(cli_res.output_resource, dest_html)
-    return "EXECUTED", dest_html, mode_note
+    return "EXECUTED", dest_html, "CORE ACCEPTED via harness7.cli"
 
 
 def _resolve_external_binary(arm: str, primary_bin: str) -> str | None:
