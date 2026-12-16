@@ -1,0 +1,75 @@
+{
+  "arms": [
+    {
+      "an02_reason": "SAMPLES vac\u00edo en HTML",
+      "an02_verdict": "NO_EVIDENCE",
+      "an03_findings": [
+        "Script inline #1 carece de hash autorizado en CSP ('sha256-a5cpmX1aV9eWnZsDfGlrd28LXqkd0QAVARxqTqkHPjk=')"
+      ],
+      "an03_verdict": "FAIL",
+      "an04_desktop_verdict": "FAIL",
+      "an04_reason": "Playwright desktop error: 'NoneType' object has no attribute 'get'",
+      "an05_mobile_verdict": "FAIL",
+      "an05_reason": "Playwright mobile error: 'NoneType' object has no attribute 'get'",
+      "arm": "arnes7",
+      "duration_s": 8.806,
+      "evaluation_s": 3.847,
+      "html_path": "evals/ab_runs/deepseek_cachyos_exp_02_live/workspaces/arnes7/bouncing_ball.html",
+      "notes": "LIVE_REMOTE (deepseek-flash) via harness7.cli",
+      "status": "EXECUTED"
+    },
+    {
+      "an02_reason": "F\u00edsica AN-02 acreditada: 11 impactos, error m\u00e1ximo energ\u00eda=0.000011, reposo alcanzado",
+      "an02_verdict": "PASS",
+      "an03_findings": [],
+      "an03_verdict": "PASS",
+      "an04_desktop_verdict": "PASS",
+      "an04_reason": "Visualizaci\u00f3n acreditada (threejs 1280x720): 0 errores consola/CSP, controles y avance verificados",
+      "an05_mobile_verdict": "PASS",
+      "an05_reason": "Visualizaci\u00f3n acreditada (threejs 390x844): 0 errores consola/CSP, controles y avance verificados",
+      "arm": "freehand",
+      "duration_s": 300.053,
+      "evaluation_s": 10.645,
+      "html_path": "evals/ab_runs/deepseek_cachyos_exp_02_live/workspaces/freehand/bouncing_ball.html",
+      "notes": "Timeout tras 300.0s; artefacto parcial evaluado",
+      "status": "TIMEOUT_PARTIAL"
+    },
+    {
+      "an02_reason": "",
+      "an02_verdict": "SKIPPED",
+      "an03_findings": [],
+      "an03_verdict": "SKIPPED",
+      "an04_desktop_verdict": "SKIPPED",
+      "an04_reason": "",
+      "an05_mobile_verdict": "SKIPPED",
+      "an05_reason": "",
+      "arm": "harness2",
+      "duration_s": 0.0,
+      "evaluation_s": 0.0,
+      "html_path": null,
+      "notes": "Binario externo 'harness2' no instalado en PATH",
+      "status": "SKIPPED_NOT_INSTALLED"
+    },
+    {
+      "an02_reason": "Violaci\u00f3n de disipaci\u00f3n de energ\u00eda en rebote 1: h_next=0.9650 vs esperado 0.8957",
+      "an02_verdict": "FAIL",
+      "an03_findings": [],
+      "an03_verdict": "PASS",
+      "an04_desktop_verdict": "PASS",
+      "an04_reason": "Visualizaci\u00f3n acreditada (threejs 1280x720): 0 errores consola/CSP, controles y avance verificados",
+      "an05_mobile_verdict": "PASS",
+      "an05_reason": "Visualizaci\u00f3n acreditada (threejs 390x844): 0 errores consola/CSP, controles y avance verificados",
+      "arm": "mini-swe-agent",
+      "duration_s": 300.059,
+      "evaluation_s": 3.585,
+      "html_path": "evals/ab_runs/deepseek_cachyos_exp_02_live/workspaces/mini-swe-agent/bouncing_ball.html",
+      "notes": "Timeout tras 300.0s; artefacto parcial evaluado",
+      "status": "TIMEOUT_PARTIAL"
+    }
+  ],
+  "arnes7_mode": "live",
+  "generated_at": "2026-12-16T10:19:35Z",
+  "goal": "Genera un archivo bouncing_ball.html autocontenido usando Three.js offline (mediante <script src=\"./three.min.js\"></script> local con script-src 'self' o incrustado inline con su hash SHA-256 en CSP; prohibido cualquier CDN o URL externa) que simule en unidades SI una pelota cayendo desde height_m=2.0, restitution=0.65, gravity=9.81 m/s^2, duration_s=6.0. Incluye CSP estricta (default-src 'none'; script-src 'self' 'sha256-...'; style-src 'unsafe-inline'; img-src data: blob:;), controles t\u00e1ctiles/rat\u00f3n #btn-play, #btn-pause y #btn-reset funcionales en escritorio (1280x720) y m\u00f3vil (390x844), cero errores de consola/CSP, trayectoria en `const SAMPLES = [{\"t\": float, \"y\": float, \"vy\": float, \"rest\": bool}, ...];` y telemetr\u00eda actualizada en window.__HARNESS_SCENE_STATE__ con las claves exactas: {\"frameIndex\": int, \"t_s\": float, \"y_m\": float, \"vy_m_s\": float, \"playing\": bool, \"at_rest\": bool}.",
+  "model": "deepseek/deepseek-chat",
+  "schema_version": "2.0.0"
+}

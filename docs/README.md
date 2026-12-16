@@ -7,6 +7,7 @@ Centro de documentación versionado del proyecto para registrar cambios, mejoras
 - **Fase 2 (Cierre completo CORE `files-json` y `sqlite-row`):** Completada (19 esquemas, 15 oráculos CORE, 36 tests, `CampaignReport` `CORE=ACCEPTED` / `LIVE=INSUFFICIENT`).
 - **Fase 3 (Cargador de plugins, CLI y plugin `animation`):** Completada (22 esquemas, 43 archivos tipados en `mypy --strict`, **45 tests en verde** incluyendo Playwright Chromium desktop `1280x720` y móvil `390x844` con WebGL por software).
 - **Benchmark comparativo A/B/C/D (2026-12-16):** ejecutado en CachyOS con DeepSeek; resultados, tasas de éxito, hallazgos y diagnóstico del testbed en [BENCHMARK_CACHYOS_RESULTADOS_2026-12-16.md](BENCHMARK_CACHYOS_RESULTADOS_2026-12-16.md).
+- **Benchmark v2 LIVE (2026-12-16):** corrida con Arnés 7.1.5 en modo `live`, DeepSeek, workspaces en `/tmp` y timeout de 300 s; resultados y diagnóstico en [BENCHMARK_CACHYOS_V2_LIVE_RESULTADOS_2026-12-16.md](BENCHMARK_CACHYOS_V2_LIVE_RESULTADOS_2026-12-16.md), con los informes crudos en [reports/](reports/README.md).
 
 ## Estructura
 
@@ -15,6 +16,8 @@ Centro de documentación versionado del proyecto para registrar cambios, mejoras
 | [SPEC_ARNES_7_1_5.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/SPEC_ARNES_7_1_5.md) | Especificación técnica del núcleo CORE (`files-json` y `sqlite-row`). |
 | [BENCHMARK_CACHYOS.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/BENCHMARK_CACHYOS.md) | Guía de despliegue y ejecución de la suite comparativa A/B/C/D en Linux CachyOS. |
 | [BENCHMARK_CACHYOS_RESULTADOS_2026-12-16.md](BENCHMARK_CACHYOS_RESULTADOS_2026-12-16.md) | Resultados de la ejecución A/B/C/D con DeepSeek y diagnóstico de los oráculos y del orquestador. |
+| [BENCHMARK_CACHYOS_V2_LIVE_RESULTADOS_2026-12-16.md](BENCHMARK_CACHYOS_V2_LIVE_RESULTADOS_2026-12-16.md) | Resultados de la corrida v2 LIVE con Arnés 7.1.5, DeepSeek y 300 s; diagnóstico por brazo y límites de aislamiento. |
+| [reports/](reports/README.md) | Copias crudas de los informes de ejecución (`COMPARATIVA_FINAL.md`, `benchmark_report.json`). |
 | [ANTIGRAVITY_HANDOFF.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/ANTIGRAVITY_HANDOFF.md) | Guía de arranque y puerta de calidad obligatoria. |
 | [CHANGELOG.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/CHANGELOG.md) | Historial cronológico de cambios, mejoras y correcciones. |
 | [walkthroughs/](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/walkthroughs/README.md) | Walkthroughs detallados por fase o hito con evidencia de validación. |

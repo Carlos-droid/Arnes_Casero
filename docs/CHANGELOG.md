@@ -2,6 +2,12 @@
 
 Registro cronológico de cambios, mejoras y correcciones del proyecto.
 
+## [Benchmark v2 LIVE] - 2026-12-16 — Arnés 7.1.5 live + DeepSeek en CachyOS
+
+### Added
+- Informe [BENCHMARK_CACHYOS_V2_LIVE_RESULTADOS_2026-12-16.md](BENCHMARK_CACHYOS_V2_LIVE_RESULTADOS_2026-12-16.md) con la corrida v2 (Arnés 7.1.5 en modo `live`, DeepSeek, 300 s), tabla oficial, diagnóstico por brazo y límites de aislamiento.
+- Copias crudas en [reports/2026-12-16-exp02-live/](reports/2026-12-16-exp02-live/): [COMPARATIVA_FINAL.md](reports/2026-12-16-exp02-live/COMPARATIVA_FINAL.md) y [benchmark_report.json](reports/2026-12-16-exp02-live/benchmark_report.json).
+
 ## [Benchmark] - 2026-12-16 — Resultados A/B/C/D en CachyOS con DeepSeek
 
 ### Fixed
