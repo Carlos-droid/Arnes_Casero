@@ -2,6 +2,11 @@
 
 Registro cronológico de cambios, mejoras y correcciones del proyecto.
 
+## [Benchmark] - 2026-12-16 — Resultados A/B/C/D en CachyOS con DeepSeek
+
+### Added
+- Informe [BENCHMARK_CACHYOS_RESULTADOS_2026-12-16.md](BENCHMARK_CACHYOS_RESULTADOS_2026-12-16.md) con la ejecución del benchmark comparativo A/B/C/D (DeepSeek, CachyOS, 240 s), las tablas oficial y post-hoc, tasas de éxito, hallazgos de seguridad/física y el diagnóstico de los defectos abiertos del orquestador y de los oráculos. No se modificó código de producción en esta entrega.
+
 ## [Fase 3] - 2026-12-12 — Cargador de Plugins, CLI y Plugin `animation`
 
 ### Added
