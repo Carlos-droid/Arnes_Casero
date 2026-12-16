@@ -236,6 +236,10 @@ def test_live_remote_client_policy_and_real_http_loopback(
         assert resp.completion_tokens == 20
         html_doc = extract_html_document(resp.content)
         assert html_doc.startswith("<!DOCTYPE html>")
+
+        # Rechaza HTML truncado sin </html> (incluso con fence ```html abierto)
+        with pytest.raises(RemoteLLMError, match="truncado"):
+            extract_html_document("```html\n<!DOCTYPE html><html><head></head><body>")
     finally:
         server.shutdown()
         server.server_close()

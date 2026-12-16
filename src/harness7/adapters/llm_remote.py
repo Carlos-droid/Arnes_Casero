@@ -24,7 +24,7 @@ class RemoteLLMConfig:
     api_base: str = "https://api.deepseek.com/v1"
     api_key_env: str = "DEEPSEEK_API_KEY"
     timeout_seconds: float = 120.0
-    max_tokens: int = 4096
+    max_tokens: int = 8192
     temperature: float = 0.0
 
 
@@ -37,11 +37,17 @@ class RemoteLLMResponse:
 
 
 def extract_html_document(text: str) -> str:
-    """Extrae un documento HTML limpio desde una respuesta LLM (con o sin fences)."""
+    """Extrae un documento HTML completo y rechaza respuestas truncadas sin </html>."""
     match = _HTML_FENCE_RE.search(text)
     candidate = match.group(1).strip() if match else text.strip()
-    if "<html" not in candidate.lower() and "<!doctype html" not in candidate.lower():
+    if candidate.startswith("```"):
+        candidate = re.sub(r"^```[a-zA-Z]*\s*", "", candidate)
+        candidate = re.sub(r"\s*```$", "", candidate).strip()
+    lower = candidate.lower()
+    if "<html" not in lower and "<!doctype html" not in lower:
         raise RemoteLLMError("La respuesta LLM no contiene un documento HTML válido")
+    if "</html>" not in lower:
+        raise RemoteLLMError("Documento HTML truncado: falta cierre </html>")
     return candidate
 
 

@@ -29,7 +29,7 @@ from harness7.crypto import (
     sha256_hex,
     utc_now_z,
 )
-from harness7.live_agent import LiveAnimationRunner
+from harness7.live_agent import LiveAnimationRunner, evaluate_html_samples_an02
 from harness7.store import ArtifactStore
 from plugins.animation.oracles import (
     scan_html_security,
@@ -64,11 +64,13 @@ DEFAULT_GOAL = (
     "CDN o URL externa) que simule en unidades SI una pelota cayendo desde "
     "height_m=2.0 (altura libre de la base sobre el suelo, reposo en y=0.0), "
     "restitution=0.65, gravity=9.81 m/s^2, duration_s=6.0. Incluye CSP estricta "
-    "(default-src 'none'; script-src 'self' 'sha256-...'; style-src 'unsafe-inline'; "
-    "img-src data: blob:;), botones táctiles/ratón #play, #pause y #reset "
-    "funcionales en escritorio (1280x720) y móvil (390x844), cero errores de "
-    "consola/CSP, trayectoria en `const SAMPLES = [...]` (array de objetos "
-    '{"t_s": float, "y_m": float, "vy_mps": float} muestreado durante los 6.0 s) '
+    "dentro de <head> (default-src 'none'; script-src 'self' 'sha256-...'; "
+    "style-src 'unsafe-inline'; img-src data: blob:;), botones táctiles/ratón "
+    "#play, #pause y #reset funcionales en escritorio (1280x720) y móvil "
+    "(390x844) donde #reset reinicia a frameIndex=0, t_s=0 y playing=false (en "
+    "pausa), cero errores de consola/CSP, trayectoria en `const SAMPLES = [...]` "
+    "(calculada en bucle JS o literal y expuesta en `window.__HARNESS_SAMPLES__` "
+    'con objetos {"t_s": float, "y_m": float, "vy_mps": float} durante 6.0 s) '
     "y telemetría actualizada en `window.__HARNESS_SCENE_STATE__ = "
     "{ frameIndex, t_s, playing, height_m, velocity_mps, bounces }`."
 )
@@ -471,14 +473,12 @@ def evaluate_arm_html(
     html_text = archived_html.read_text(encoding="utf-8")
     base_sha = raw_bytes_sha256(archived_html.read_bytes())
 
-    # AN-02: Física SI
-    an02 = _extract_physics_from_html(html_text, scene)
-
     # AN-03: Seguridad HTML / CSP (con verificación de ./three.min.js local)
     an03 = scan_html_security(html_text, base_dir=archived_html.parent)
 
     # AN-04 (1280x720) y AN-05 (390x844): Playwright real
     shots_dir = output_dir / "screenshots" / arm
+    captured_samples: tuple[dict[str, Any], ...] = ()
     try:
         an04_res = verify_visual_playwright(
             html_path=archived_html,
@@ -499,9 +499,15 @@ def evaluate_arm_html(
         )
         an04_verdict = an04_res.verdict.value
         an04_reason = an04_res.reason
+        captured_samples = an04_res.runtime_samples
     except Exception as exc:
         an04_verdict = CriterionVerdict.FAIL.value
         an04_reason = f"Playwright desktop error: {exc}"
+
+    # AN-02: Física SI (literal SAMPLES o muestras capturadas en runtime)
+    an02 = evaluate_html_samples_an02(
+        html_text, scene, runtime_samples=captured_samples
+    )
 
     try:
         an05_res = verify_visual_playwright(

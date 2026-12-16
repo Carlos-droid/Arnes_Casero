@@ -34,10 +34,12 @@ where = ["src", "plugins"]
 [tool.black]
 line-length = 88
 target-version = ["py311"]
+extend-exclude = "evals/ab_runs"
 
 [tool.ruff]
 line-length = 88
 target-version = "py311"
+exclude = ["evals/ab_runs"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
@@ -48,6 +50,7 @@ strict = true
 warn_return_any = true
 warn_unused_configs = true
 mypy_path = ["src", "plugins"]
+exclude = ["evals/ab_runs"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

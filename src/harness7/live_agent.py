@@ -110,31 +110,27 @@ def _extract_json_dict(text: str) -> dict[str, Any]:
 def evaluate_html_samples_an02(
     html_text: str,
     scene: SceneSpec,
+    *,
+    runtime_samples: tuple[dict[str, Any], ...] = (),
 ) -> PhysicsOracleResult:
-    """Evalúa la trayectoria SAMPLES del HTML con el oráculo físico AN-02."""
+    """Evalúa SAMPLES (literal JSON en HTML o capturados en vivo por Playwright)."""
+    raw_samples: list[dict[str, Any]] | None = None
     match = _SAMPLES_RE.search(html_text)
-    if match is None:
+    if match is not None:
+        try:
+            parsed = json.loads(match.group(1))
+            if isinstance(parsed, list) and parsed:
+                raw_samples = [s for s in parsed if isinstance(s, dict)]
+        except json.JSONDecodeError:
+            raw_samples = None
+
+    if not raw_samples and runtime_samples:
+        raw_samples = list(runtime_samples)
+
+    if not raw_samples:
         return PhysicsOracleResult(
             verdict=CriterionVerdict.NO_EVIDENCE,
-            reason="No se encontró la trayectoria SAMPLES en el HTML para AN-02",
-            max_energy_ratio_error=1.0,
-            impact_count=0,
-            ended_at_rest=False,
-        )
-    try:
-        raw_samples = json.loads(match.group(1))
-    except json.JSONDecodeError as exc:
-        return PhysicsOracleResult(
-            verdict=CriterionVerdict.FAIL,
-            reason=f"SAMPLES JSON inválido en HTML: {exc}",
-            max_energy_ratio_error=1.0,
-            impact_count=0,
-            ended_at_rest=False,
-        )
-    if not isinstance(raw_samples, list) or not raw_samples:
-        return PhysicsOracleResult(
-            verdict=CriterionVerdict.NO_EVIDENCE,
-            reason="SAMPLES vacío en HTML",
+            reason="No se encontró la trayectoria SAMPLES en HTML ni en runtime",
             max_energy_ratio_error=1.0,
             impact_count=0,
             ended_at_rest=False,
@@ -480,10 +476,14 @@ class LiveAnimationRunner:
             try:
                 build_resp = self._client.complete(
                     system_prompt=(
-                        "Fase BUILD: genera únicamente el documento HTML completo "
-                        'para bouncing_ball.html usando <script src="./three.min.js">'
-                        "</script> local. El arnés calculará automáticamente el hash "
-                        "SHA-256 de la CSP."
+                        "Fase BUILD: genera únicamente un documento HTML completo "
+                        "(terminando en </html>) para bouncing_ball.html usando "
+                        '<script src="./three.min.js"></script> local. Calcula '
+                        "`const SAMPLES` con un bucle determinista en JS (no "
+                        "escribas cientos de líneas JSON a mano) y exponlo en "
+                        "`window.__HARNESS_SAMPLES__ = SAMPLES`. Asegura que #reset "
+                        "deje `frameIndex=0`, `t_s=0` y `playing=false`. El arnés "
+                        "calculará automáticamente el hash SHA-256 de la CSP."
                     ),
                     user_prompt=prompt,
                     data_class=data_class,
@@ -520,12 +520,11 @@ class LiveAnimationRunner:
             # Transición a VERIFY y evaluación con oráculos reales AN-02..AN-05
             controller.set_phase(ctx.run_id, "VERIFY")
             html_text = work_html.read_text(encoding="utf-8")
-            an02 = evaluate_html_samples_an02(html_text, scene)
             an03 = scan_html_security(html_text, base_dir=workspace)
-            an02_v, an02_r = an02.verdict.value, an02.reason
             an03_v, an03_f = an03.verdict.value, an03.findings
 
             shots_dir = work_dir / "screenshots" / f"attempt_{attempt}"
+            captured_samples: tuple[dict[str, Any], ...] = ()
             try:
                 res04 = verify_visual_playwright(
                     html_path=work_html,
@@ -545,8 +544,14 @@ class LiveAnimationRunner:
                     store=store,
                 )
                 an04_v, an04_r = res04.verdict.value, res04.reason
+                captured_samples = res04.runtime_samples
             except Exception as exc:
                 an04_v, an04_r = "FAIL", f"Playwright desktop error: {exc}"
+
+            an02 = evaluate_html_samples_an02(
+                html_text, scene, runtime_samples=captured_samples
+            )
+            an02_v, an02_r = an02.verdict.value, an02.reason
 
             try:
                 res05 = verify_visual_playwright(

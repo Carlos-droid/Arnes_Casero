@@ -177,6 +177,25 @@ def test_an03_allows_js_comments_and_local_threejs_with_sha256(
         CriterionVerdict.FAIL
     )
 
+    # 6. HTML truncado con <script> sin cerrar -> FAIL
+    truncated_html = (
+        "<!DOCTYPE html><html><head>"
+        f'<meta http-equiv="Content-Security-Policy" content="{csp}">'
+        "</head><body><script>const x = 1;"
+    )
+    res_trunc = scan_html_security(truncated_html)
+    assert res_trunc.verdict == CriterionVerdict.FAIL
+    assert any("sin cerrar" in f for f in res_trunc.findings)
+
+    # 7. Meta CSP fuera de <head> -> FAIL
+    csp_outside_head = (
+        f'<meta http-equiv="Content-Security-Policy" content="{csp}">'
+        "<!DOCTYPE html><html><head></head><body></body></html>"
+    )
+    res_out = scan_html_security(csp_outside_head)
+    assert res_out.verdict == CriterionVerdict.FAIL
+    assert any("<head>" in f for f in res_out.findings)
+
 
 @pytest.mark.parametrize("renderer", ["canvas2d", "threejs"])
 @pytest.mark.parametrize(

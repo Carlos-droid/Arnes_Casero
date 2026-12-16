@@ -69,16 +69,19 @@ class VisualVerificationResult:
     observation: VisualObservation
     attestation: AttestationStatement
     artifact_ref: ArtifactRef | None
+    runtime_samples: tuple[dict[str, Any], ...] = ()
 
 
 class _SecurityHtmlParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=False)
         self.csp_values: list[str] = []
+        self.csp_in_head = False
         self.external_script_srcs: list[str] = []
         self.url_attributes: list[tuple[str, str, str]] = []
         self.inline_event_handlers: list[str] = []
         self.inline_scripts: list[str] = []
+        self._in_head = False
         self._in_script = False
         self._script_buf: list[str] = []
         self._script_has_src = False
@@ -86,6 +89,9 @@ class _SecurityHtmlParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag_l = tag.lower()
         attr_map = {k.lower(): (v or "") for k, v in attrs}
+
+        if tag_l == "head":
+            self._in_head = True
 
         for attr_name, attr_val in attr_map.items():
             if attr_name.startswith("on"):
@@ -98,6 +104,8 @@ class _SecurityHtmlParser(HTMLParser):
             and attr_map.get("http-equiv", "").lower() == "content-security-policy"
         ):
             self.csp_values.append(attr_map.get("content", ""))
+            if self._in_head:
+                self.csp_in_head = True
 
         if tag_l == "script":
             self._in_script = True
@@ -112,7 +120,10 @@ class _SecurityHtmlParser(HTMLParser):
             self._script_buf.append(data)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag.lower() == "script" and self._in_script:
+        tag_l = tag.lower()
+        if tag_l == "head":
+            self._in_head = False
+        if tag_l == "script" and self._in_script:
             if not self._script_has_src:
                 self.inline_scripts.append("".join(self._script_buf))
             self._in_script = False
@@ -170,12 +181,17 @@ def scan_html_security(
     parser.feed(html_doc)
 
     findings: list[str] = []
+    if parser._in_script:
+        findings.append("Etiqueta <script> sin cerrar (HTML truncado)")
+
     script_src_directive = ""
     if not parser.csp_values:
         findings.append("Falta meta Content-Security-Policy estricta")
         csp = ""
     else:
         csp = parser.csp_values[0]
+        if not parser.csp_in_head:
+            findings.append("Meta Content-Security-Policy debe estar dentro de <head>")
         if "default-src 'none'" not in csp:
             findings.append("CSP debe declarar default-src 'none'")
         if "script-src" in csp:
@@ -258,6 +274,7 @@ def verify_visual_playwright(
     console_errors: list[str] = []
     controls_verified: list[str] = []
     csp_violations: list[str] = []
+    runtime_samples: list[dict[str, Any]] = []
     progressed = False
 
     with sync_playwright() as p:
@@ -299,6 +316,13 @@ def verify_visual_playwright(
 
             raw_csp = page.evaluate("() => window.__HARNESS_CSP_VIOLATIONS__ || []")
             csp_violations = [str(v) for v in raw_csp]
+
+            raw_samples: Any = page.evaluate(
+                "() => window.__HARNESS_SAMPLES__ || "
+                "(typeof SAMPLES !== 'undefined' ? SAMPLES : null)"
+            )
+            if isinstance(raw_samples, list):
+                runtime_samples = [s for s in raw_samples if isinstance(s, dict)]
 
             if (
                 isinstance(initial_state, dict)
@@ -406,4 +430,5 @@ def verify_visual_playwright(
         observation=observation,
         attestation=att,
         artifact_ref=ref,
+        runtime_samples=tuple(runtime_samples),
     )
