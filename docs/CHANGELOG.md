@@ -2,6 +2,12 @@
 
 Registro cronológico de cambios, mejoras y correcciones del proyecto.
 
+## [Benchmark v3 LIVE_LOOP] - 2026-12-16 — Bucle cerrado `LIVE_REMOTE` en CachyOS
+
+### Added
+- Informe [BENCHMARK_CACHYOS_V3_LIVE_LOOP_RESULTADOS_2026-12-16.md](BENCHMARK_CACHYOS_V3_LIVE_LOOP_RESULTADOS_2026-12-16.md) con la corrida `exp03-live` (commit `6d7a652`, Arnés 7.1.5 `live`, DeepSeek, 300 s): tabla oficial, intentos/retornos de `LiveAnimationRunner`, resultado de `seal_html_csp` y netns, y comparativa exp02 vs exp03.
+- Copias crudas en [reports/2026-12-16-exp03-live/](reports/2026-12-16-exp03-live/): [COMPARATIVA_FINAL.md](reports/2026-12-16-exp03-live/COMPARATIVA_FINAL.md) y [benchmark_report.json](reports/2026-12-16-exp03-live/benchmark_report.json).
+
 ## [Fase 4] - 2026-12-16 — Bucle Cerrado `LIVE_REMOTE` y Sellado Determinista de CSP
 
 ### Added

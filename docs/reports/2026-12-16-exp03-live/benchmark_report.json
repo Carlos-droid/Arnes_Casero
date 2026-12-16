@@ -1,0 +1,73 @@
+{
+  "arms": [
+    {
+      "an02_reason": "No se encontr\u00f3 la trayectoria SAMPLES en el HTML para AN-02",
+      "an02_verdict": "NO_EVIDENCE",
+      "an03_findings": [],
+      "an03_verdict": "PASS",
+      "an04_desktop_verdict": "FAIL",
+      "an04_reason": "Fallo visual (threejs 1280x720): console_errors=1, csp_violations=0, progressed=False",
+      "an05_mobile_verdict": "FAIL",
+      "an05_reason": "Fallo visual (threejs 390x844): console_errors=1, csp_violations=0, progressed=False",
+      "arm": "arnes7",
+      "evaluation_seconds": 2.675,
+      "generation_seconds": 41.147,
+      "html_path": "evals/ab_runs/deepseek_cachyos_exp_03_live/workspaces/arnes7/bouncing_ball.html",
+      "notes": "LIVE_REMOTE closed-loop (deepseek/deepseek-chat, attempts=3, returns=2, passed=False)",
+      "status": "EXECUTED"
+    },
+    {
+      "an02_reason": "",
+      "an02_verdict": "SKIPPED",
+      "an03_findings": [],
+      "an03_verdict": "SKIPPED",
+      "an04_desktop_verdict": "SKIPPED",
+      "an04_reason": "",
+      "an05_mobile_verdict": "SKIPPED",
+      "an05_reason": "",
+      "arm": "freehand",
+      "evaluation_seconds": 0.0,
+      "generation_seconds": 300.11,
+      "html_path": null,
+      "notes": "Timeout tras 300.0s",
+      "status": "TIMEOUT"
+    },
+    {
+      "an02_reason": "",
+      "an02_verdict": "SKIPPED",
+      "an03_findings": [],
+      "an03_verdict": "SKIPPED",
+      "an04_desktop_verdict": "SKIPPED",
+      "an04_reason": "",
+      "an05_mobile_verdict": "SKIPPED",
+      "an05_reason": "",
+      "arm": "harness2",
+      "evaluation_seconds": 0.0,
+      "generation_seconds": 0.0,
+      "html_path": null,
+      "notes": "Binario externo 'harness2' no instalado en PATH",
+      "status": "SKIPPED_NOT_INSTALLED"
+    },
+    {
+      "an02_reason": "F\u00edsica AN-02 acreditada: 6 impactos, error m\u00e1ximo energ\u00eda=0.000163, reposo alcanzado",
+      "an02_verdict": "PASS",
+      "an03_findings": [],
+      "an03_verdict": "PASS",
+      "an04_desktop_verdict": "FAIL",
+      "an04_reason": "Fallo visual (threejs 1280x720): console_errors=0, csp_violations=0, progressed=False",
+      "an05_mobile_verdict": "FAIL",
+      "an05_reason": "Fallo visual (threejs 390x844): console_errors=0, csp_violations=0, progressed=False",
+      "arm": "mini-swe-agent",
+      "evaluation_seconds": 7.958,
+      "generation_seconds": 300.049,
+      "html_path": "evals/ab_runs/deepseek_cachyos_exp_03_live/workspaces/mini-swe-agent/bouncing_ball.html",
+      "notes": "Timeout tras 300.0s; artefacto evaluado",
+      "status": "TIMEOUT_WITH_ARTIFACT"
+    }
+  ],
+  "arnes7_mode": "live",
+  "generated_at": "2026-12-16T11:51:53Z",
+  "goal": "Genera un archivo bouncing_ball.html autocontenido usando Three.js offline mediante <script src=\"./three.min.js\"></script> local (prohibido cualquier CDN o URL externa) que simule en unidades SI una pelota cayendo desde height_m=2.0 (altura libre de la base sobre el suelo, reposo en y=0.0), restitution=0.65, gravity=9.81 m/s^2, duration_s=6.0. Incluye CSP estricta (default-src 'none'; script-src 'self' 'sha256-...'; style-src 'unsafe-inline'; img-src data: blob:;), botones t\u00e1ctiles/rat\u00f3n #play, #pause y #reset funcionales en escritorio (1280x720) y m\u00f3vil (390x844), cero errores de consola/CSP, trayectoria en `const SAMPLES = [...]` (array de objetos {\"t_s\": float, \"y_m\": float, \"vy_mps\": float} muestreado durante los 6.0 s) y telemetr\u00eda actualizada en `window.__HARNESS_SCENE_STATE__ = { frameIndex, t_s, playing, height_m, velocity_mps, bounces }`.",
+  "model": "deepseek/deepseek-chat",
+  "schema_version": "2.0.0"
+}
