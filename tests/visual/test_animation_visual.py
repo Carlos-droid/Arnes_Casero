@@ -22,8 +22,14 @@ from plugins.animation.physics import (
     evaluate_an02,
     simulate_bouncing_ball,
 )
-from plugins.animation.renderers.canvas2d import render_canvas2d_html
-from plugins.animation.renderers.threejs import render_threejs_html
+from plugins.animation.renderers.canvas2d import (
+    csp_sha256_token,
+    render_canvas2d_html,
+)
+from plugins.animation.renderers.threejs import (
+    THREE_JS_ASSET_PATH,
+    render_threejs_html,
+)
 from plugins.animation.schema import AnimationBrief, SceneSpec
 
 
@@ -113,6 +119,46 @@ def test_an03_html_csp_security_scanner() -> None:
     # Uso de eval() prohibido
     with_eval = c2d.html.replace('"use strict";', '"use strict"; eval("1+1");')
     assert scan_html_security(with_eval).verdict == CriterionVerdict.FAIL
+
+
+def test_an03_allows_js_comments_and_local_threejs_with_sha256(
+    tmp_path: Path,
+) -> None:
+    """Regresión AN-03: permite comentarios // y ./three.min.js verificado."""
+    script_body = (
+        "\n// Comentario de línea normal en JS\n"
+        "/* Bloque de comentario */\n"
+        "const x = 1 + 1;\n"
+    )
+    h_tok = csp_sha256_token(script_body)
+    csp = (
+        f"default-src 'none'; script-src 'self' {h_tok}; "
+        "style-src 'unsafe-inline'; img-src data: blob:;"
+    )
+    html_local_three = (
+        "<!DOCTYPE html><html><head>"
+        f'<meta http-equiv="Content-Security-Policy" content="{csp}">'
+        "</head><body>"
+        '<script src="./three.min.js"></script>'
+        f"<script>{script_body}</script>"
+        "</body></html>"
+    )
+
+    # 1. Con three.min.js real verificado por SHA-256 -> PASS
+    (tmp_path / "three.min.js").write_bytes(THREE_JS_ASSET_PATH.read_bytes())
+    res_ok = scan_html_security(html_local_three, base_dir=tmp_path)
+    assert res_ok.verdict == CriterionVerdict.PASS, res_ok.findings
+
+    # 2. Con three.min.js manipulado -> FAIL
+    (tmp_path / "three.min.js").write_bytes(b"console.log('tampered');")
+    res_tampered = scan_html_security(html_local_three, base_dir=tmp_path)
+    assert res_tampered.verdict == CriterionVerdict.FAIL
+
+    # 3. Con escape de ruta ../three.min.js -> FAIL
+    html_escape = html_local_three.replace("./three.min.js", "../three.min.js")
+    assert scan_html_security(html_escape, base_dir=tmp_path).verdict == (
+        CriterionVerdict.FAIL
+    )
 
 
 @pytest.mark.parametrize("renderer", ["canvas2d", "threejs"])

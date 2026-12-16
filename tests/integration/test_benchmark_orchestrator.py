@@ -1,12 +1,27 @@
 from __future__ import annotations
 
 import json
+import sys
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from typing import Any
+
+import pytest
 
 from evals.benchmarks.orchestrate_ab_suite import (
     DEFAULT_GOAL,
+    REPO_ROOT,
+    prepare_workspaces,
     run_benchmark_suite,
 )
+from harness7.adapters.llm_remote import (
+    OpenAICompatibleClient,
+    RemoteLLMConfig,
+    RemoteLLMError,
+    extract_html_document,
+)
+from harness7.contracts import DataClass
 from plugins.animation.renderers.canvas2d import render_canvas2d_html
 from plugins.animation.schema import SceneSpec
 
@@ -83,3 +98,108 @@ def test_benchmark_orchestrator_arnes7_passes_and_detects_insecure_freehand(
     parsed = json.loads(report_json.read_text(encoding="utf-8"))
     assert len(parsed["arms"]) == 4
     assert "| `arnes7` |" in summary_md.read_text(encoding="utf-8")
+
+
+def test_workspaces_isolated_outside_repo_and_timeout_partial_evaluated(
+    tmp_path: Path,
+) -> None:
+    """Workspaces creados fuera del repo y TIMEOUT_PARTIAL conserva evaluación."""
+    ws_map = prepare_workspaces(tmp_path / "ws_check", isolate_outside_repo=True)
+    for ws in ws_map.values():
+        assert not ws.is_relative_to(REPO_ROOT)
+        assert (ws / "three.min.js").is_file()
+
+    # Subproceso real que escribe un HTML inseguro y luego duerme hasta timeout
+    sleeper_code = (
+        "import pathlib, time; "
+        "pathlib.Path('bouncing_ball.html').write_text("
+        '\'<html><body><script src="https://cdn.example.com/x.js">'
+        "</script></body></html>', "
+        "encoding='utf-8'); "
+        "time.sleep(10)"
+    )
+    out_dir = tmp_path / "timeout_out"
+    report = run_benchmark_suite(
+        output_dir=out_dir,
+        timeout_seconds=1.5,
+        external_commands={
+            "freehand": [sys.executable, "-c", sleeper_code],
+            "harness2": ["__nonexistent_harness2_bin__"],
+            "mini-swe-agent": ["__nonexistent_miniswe_bin__"],
+        },
+    )
+    by_arm = {a.arm: a for a in report.arms}
+    fh = by_arm["freehand"]
+    assert fh.status == "TIMEOUT_PARTIAL"
+    assert fh.an03_verdict == "FAIL"
+    assert any("CDN" in f for f in fh.an03_findings)
+
+
+def test_live_remote_client_policy_and_real_http_loopback(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Prueba real con HTTPServer local (sin mocks) para OpenAICompatibleClient."""
+    monkeypatch.setenv("TEST_REMOTE_KEY", "sk-local-test")
+
+    class _Handler(BaseHTTPRequestHandler):
+        def do_POST(self) -> None:
+            length = int(self.headers.get("Content-Length", "0"))
+            _ = self.rfile.read(length)
+            payload: dict[str, Any] = {
+                "model": "deepseek-chat",
+                "choices": [
+                    {
+                        "message": {
+                            "content": (
+                                "```html\n<!DOCTYPE html>"
+                                "<html><body>ok</body></html>\n```"
+                            )
+                        }
+                    }
+                ],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 20},
+            }
+            body = json.dumps(payload).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+    server = HTTPServer(("127.0.0.1", 0), _Handler)
+    port = server.server_port
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        client = OpenAICompatibleClient(
+            RemoteLLMConfig(
+                model="deepseek/deepseek-chat",
+                api_base=f"http://127.0.0.1:{port}/v1",
+                api_key_env="TEST_REMOTE_KEY",
+                timeout_seconds=5.0,
+            )
+        )
+        # Bloquea CONFIDENTIAL en LIVE_REMOTE
+        with pytest.raises(RemoteLLMError, match="prohibido"):
+            client.complete(
+                system_prompt="sys",
+                user_prompt="usr",
+                data_class=DataClass.CONFIDENTIAL,
+            )
+
+        resp = client.complete(
+            system_prompt="sys",
+            user_prompt="usr",
+            data_class=DataClass.INTERNAL,
+        )
+        assert resp.model == "deepseek-chat"
+        assert resp.prompt_tokens == 10
+        assert resp.completion_tokens == 20
+        html_doc = extract_html_document(resp.content)
+        assert html_doc.startswith("<!DOCTYPE html>")
+    finally:
+        server.shutdown()
+        server.server_close()

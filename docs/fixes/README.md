@@ -5,6 +5,7 @@ Documenta aquí los fallos detectados y su solución. Según la **Regla 5** de [
 
 ## Índice
 - [2026-12-12 — Compatibilidad Windows en fsync de directorios y límites de subproceso](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/fixes/2026-12-12-windows-compat-worker-promotion.md)
+- [2026-12-16 — Aislamiento de Workspaces del Benchmark v2, Falsos Positivos AN-03 y TIMEOUT_PARTIAL](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/fixes/2026-12-16-benchmark-v2-aislamiento-y-an03.md)
 
 ## Plantilla (`YYYY-MM-DD-titulo.md`)
 

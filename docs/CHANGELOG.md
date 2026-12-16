@@ -4,6 +4,9 @@ Registro cronológico de cambios, mejoras y correcciones del proyecto.
 
 ## [Benchmark] - 2026-12-16 — Resultados A/B/C/D en CachyOS con DeepSeek
 
+### Fixed
+- **Benchmark v2 y `LIVE_REMOTE`:** corregido el falso positivo de comentarios JS `//` y permitido `./three.min.js` local verificado por SHA-256 en `AN-03` ([oracles.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/plugins/animation/oracles.py)); aislados los workspaces en `/tmp` fuera del repositorio, actualizadas las plantillas CLI de `freehand` y `mini-swe-agent`, añadido `TIMEOUT_PARTIAL`, `--model`, `--strict-exit` y cliente `LIVE_REMOTE` stdlib ([llm_remote.py](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/src/harness7/adapters/llm_remote.py)). Ver [2026-12-16-benchmark-v2-aislamiento-y-an03.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/fixes/2026-12-16-benchmark-v2-aislamiento-y-an03.md).
+
 ### Added
 - Informe [BENCHMARK_CACHYOS_RESULTADOS_2026-12-16.md](BENCHMARK_CACHYOS_RESULTADOS_2026-12-16.md) con la ejecución del benchmark comparativo A/B/C/D (DeepSeek, CachyOS, 240 s), las tablas oficial y post-hoc, tasas de éxito, hallazgos de seguridad/física y el diagnóstico de los defectos abiertos del orquestador y de los oráculos. No se modificó código de producción en esta entrega.
 

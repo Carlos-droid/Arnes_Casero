@@ -65,10 +65,20 @@ uv tool install ./ruta/a/harness2
 ## 4. Ejecución de la Suite Comparativa A/B/C/D
 
 ```bash
+PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers \
 uv run python -m evals.benchmarks.orchestrate_ab_suite \
   --output-dir evals/benchmarks/out_cachyos \
-  --timeout-seconds 180
+  --timeout-seconds 240 \
+  --model deepseek/deepseek-chat \
+  --api-base https://api.deepseek.com/v1 \
+  --arnes7-mode live
 ```
+
+Opciones adicionales del orquestador v2:
+- `--arnes7-mode scripted|live`: ejecuta `arnes7` en modo determinista (`scripted`) o generando con el mismo LLM remoto (`live`).
+- `--strict-exit`: devuelve código de salida `1` si cualquier brazo ejecutado no acredita los 4 criterios (`AN-02..AN-05`).
+- Los workspaces se crean automáticamente en `/tmp/arnes7_bench_*` **fuera del repositorio** para evitar fuga de oráculos.
+- Si un brazo alcanza `--timeout-seconds` habiendo escrito `bouncing_ball.html`, se registra como `TIMEOUT_PARTIAL` y su artefacto se evalúa igualmente.
 
 ### Artefactos generados
 - `evals/benchmarks/out_cachyos/benchmark_report.json`: resultados estructurados por brazo (`AN-02`, `AN-03`, `AN-04`, `AN-05`, tiempos y hallazgos).

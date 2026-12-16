@@ -28,8 +28,26 @@ from harness7.store import ArtifactStore
 from plugins.animation.renderers.canvas2d import csp_sha256_token
 from plugins.animation.renderers.threejs import THREE_JS_PINNED_SHA256
 
-_EXTERNAL_URL_RE = re.compile(r"https?://|//", re.IGNORECASE)
+_JS_LINE_COMMENT_RE = re.compile(r"(?<!:)//[^\n]*")
+_JS_BLOCK_COMMENT_RE = re.compile(r"/\*[\s\S]*?\*/")
+_EXTERNAL_URL_RE = re.compile(
+    r"https?://|(?<![:\w])//[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
+    re.IGNORECASE,
+)
 _EVAL_RE = re.compile(r"\beval\s*\(|\bnew\s+Function\s*\(", re.IGNORECASE)
+
+
+def _strip_js_comments(code: str) -> str:
+    no_block = _JS_BLOCK_COMMENT_RE.sub("", code)
+    return _JS_LINE_COMMENT_RE.sub("", no_block)
+
+
+def _read_progress_metrics(state: dict[str, Any]) -> tuple[int, float, bool]:
+    frame = int(state.get("frameIndex", state.get("frames", 0)))
+    t_s = float(state.get("t_s", state.get("time_s", 0.0)))
+    playing = bool(state.get("playing", state.get("running", False)))
+    return frame, t_s, playing
+
 
 PLAYWRIGHT_WEBGL_ARGS: list[str] = [
     "--use-gl=angle",
@@ -98,16 +116,23 @@ class _SecurityHtmlParser(HTMLParser):
             self._script_has_src = False
 
 
-def scan_html_security(html_doc: str) -> SecurityScanResult:
+def scan_html_security(
+    html_doc: str,
+    *,
+    base_dir: Path | None = None,
+) -> SecurityScanResult:
     """
     Escáner de seguridad HTML/CSP (AN-03):
     Rechaza <script src="http...">, CDNs, eval/new Function, scripts inline sin
     hash SHA-256 autorizado en la CSP y manejadores inline on*.
+    Permite ./three.min.js local cuando script-src incluye 'self' y su SHA-256
+    coincide con THREE_JS_PINNED_SHA256.
     """
     parser = _SecurityHtmlParser()
     parser.feed(html_doc)
 
     findings: list[str] = []
+    script_src_directive = ""
     if not parser.csp_values:
         findings.append("Falta meta Content-Security-Policy estricta")
         csp = ""
@@ -115,15 +140,26 @@ def scan_html_security(html_doc: str) -> SecurityScanResult:
         csp = parser.csp_values[0]
         if "default-src 'none'" not in csp:
             findings.append("CSP debe declarar default-src 'none'")
-        if (
-            "'unsafe-eval'" in csp
-            or "'unsafe-inline'" in csp.split("script-src")[-1].split(";")[0]
-        ):
+        if "script-src" in csp:
+            script_src_directive = csp.split("script-src", 1)[1].split(";", 1)[0]
+        if "'unsafe-eval'" in csp or "'unsafe-inline'" in script_src_directive:
             findings.append("CSP prohíbe 'unsafe-eval' y 'unsafe-inline' en script-src")
 
     for src in parser.external_script_srcs:
         if _EXTERNAL_URL_RE.search(src):
             findings.append(f"Script externo/CDN prohibido: {src!r}")
+        elif src in ("./three.min.js", "three.min.js") and (
+            "'self'" in script_src_directive
+        ):
+            if base_dir is not None:
+                local_three = (base_dir / "three.min.js").resolve()
+                if (
+                    not local_three.is_file()
+                    or sha256_hex(local_three.read_bytes()) != THREE_JS_PINNED_SHA256
+                ):
+                    findings.append(
+                        "Asset local three.min.js ausente o con SHA-256 alterado"
+                    )
         else:
             findings.append(f"Script externo no permitido en bundle offline: {src!r}")
 
@@ -139,9 +175,10 @@ def scan_html_security(html_doc: str) -> SecurityScanResult:
         body_sha = sha256_hex(body.encode("utf-8"))
         if body_sha == THREE_JS_PINNED_SHA256:
             continue
-        if _EVAL_RE.search(body):
+        cleaned_body = _strip_js_comments(body)
+        if _EVAL_RE.search(cleaned_body):
             findings.append(f"Uso prohibido de eval/Function en script #{idx + 1}")
-        if _EXTERNAL_URL_RE.search(body):
+        if _EXTERNAL_URL_RE.search(cleaned_body):
             findings.append(f"URL externa detectada en script #{idx + 1}")
 
     verdict = CriterionVerdict.PASS if not findings else CriterionVerdict.FAIL
@@ -182,6 +219,7 @@ def verify_visual_playwright(
             page = browser.new_page(
                 viewport={"width": viewport_width, "height": viewport_height}
             )
+            page.set_default_timeout(5000)
             page.on(
                 "console",
                 lambda msg: (
@@ -215,12 +253,15 @@ def verify_visual_playwright(
             raw_csp = page.evaluate("() => window.__HARNESS_CSP_VIOLATIONS__ || []")
             csp_violations = [str(v) for v in raw_csp]
 
+            init_frame, _, _ = _read_progress_metrics(initial_state)
+            mid_frame, mid_t, _ = _read_progress_metrics(mid_state)
+            reset_frame, _, reset_playing = _read_progress_metrics(reset_state)
+
             progressed = (
-                int(mid_state.get("frameIndex", 0))
-                > int(initial_state.get("frameIndex", 0))
-                and float(mid_state.get("t_s", 0.0)) > 0.0
-                and int(reset_state.get("frameIndex", -1)) == 0
-                and reset_state.get("playing") is False
+                mid_frame > init_frame
+                and mid_t > 0.0
+                and reset_frame == 0
+                and reset_playing is False
             )
         finally:
             browser.close()
