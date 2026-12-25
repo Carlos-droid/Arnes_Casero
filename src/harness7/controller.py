@@ -117,6 +117,12 @@ PHASE_TOKEN_LIMITS: dict[PhaseName, int] = {
     "VERIFY": 30_000,
 }
 
+ALLOWED_PHASE_TRANSITIONS: dict[str, frozenset[PhaseName]] = {
+    "PLAN": frozenset({"BUILD"}),
+    "BUILD": frozenset({"VERIFY"}),
+    "VERIFY": frozenset({"BUILD"}),
+}
+
 EXACT_STUCK_THRESHOLD = 2
 FAMILY_STUCK_THRESHOLD = 3
 POLICY_LOOP_THRESHOLD = 3
@@ -215,6 +221,11 @@ class HarnessController:
                 if current in ("STUCK", "CANCELLED", "FAILED", "DONE"):
                     raise ControllerError(
                         f"No se puede cambiar fase desde estado terminal {current}"
+                    )
+                allowed_targets = ALLOWED_PHASE_TRANSITIONS.get(current, frozenset())
+                if target_phase not in allowed_targets:
+                    raise ControllerError(
+                        f"Transición de fase inválida: {current} -> {target_phase}"
                     )
                 if current == "VERIFY" and target_phase == "BUILD":
                     self._acceptance.record_verify_return(run_id)

@@ -29,8 +29,11 @@ from harness7.crypto import (
     sha256_hex,
     utc_now_z,
 )
-from harness7.live_agent import LiveAnimationRunner, evaluate_html_samples_an02
 from harness7.store import ArtifactStore
+from plugins.animation.live_runner import (
+    LiveAnimationRunner,
+    evaluate_html_samples_an02,
+)
 from plugins.animation.oracles import (
     scan_html_security,
     verify_visual_playwright,

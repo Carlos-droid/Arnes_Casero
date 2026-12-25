@@ -499,7 +499,7 @@ class VisualObservation(StrictModel):
     run_id: str
     attempt_id: int
     candidate_seq: int
-    renderer: Literal["canvas2d", "threejs"]
+    renderer: str = Field(min_length=1, pattern=r"^[a-z0-9][a-z0-9._-]{0,63}$")
     viewport_width: int
     viewport_height: int
     console_errors: list[str]

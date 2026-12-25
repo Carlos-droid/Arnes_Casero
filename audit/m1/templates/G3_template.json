@@ -1,0 +1,124 @@
+{
+  "project": "Arnes7",
+  "milestone": "M1",
+  "gate_id": "G3",
+  "gate_name": "CI independiente",
+  "contract_version": "2.0.0",
+  "core_version": "7.1.5",
+  "status": "NOT_EVALUATED",
+  "pass_rule": "Runner externo sobre commit_sha congelado con JUnit XML y checksums conservados.",
+  "review": {
+    "decision": "INSUFFICIENT",
+    "reviewer_id": null,
+    "approval_ref": null,
+    "reviewed_utc": null
+  },
+  "evidence": [
+    {
+      "id": "G3-E01",
+      "name": "pipeline_definition",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G3-E02",
+      "name": "runner_identity",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G3-E03",
+      "name": "commit_sha",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G3-E04",
+      "name": "ci_job_log",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G3-E05",
+      "name": "junit_xml",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G3-E06",
+      "name": "artifact_hashes",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "G3-C01",
+      "requirement": "Runner independiente del autor",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G3-C02",
+      "requirement": "CI ejecuta commit congelado",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G3-C03",
+      "requirement": "Suite y controles obligatorios PASS",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G3-C04",
+      "requirement": "Artefactos y logs verificables",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    }
+  ]
+}

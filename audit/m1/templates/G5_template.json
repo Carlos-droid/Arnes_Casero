@@ -1,0 +1,136 @@
+{
+  "project": "Arnes7",
+  "milestone": "M1",
+  "gate_id": "G5",
+  "gate_name": "Compatibilidad contractual",
+  "contract_version": "2.0.0",
+  "core_version": "7.1.5",
+  "status": "NOT_EVALUATED",
+  "pass_rule": "Cero coerciones silenciosas; fixtures legacy y rollback verificados.",
+  "review": {
+    "decision": "INSUFFICIENT",
+    "reviewer_id": null,
+    "approval_ref": null,
+    "reviewed_utc": null
+  },
+  "evidence": [
+    {
+      "id": "G5-E01",
+      "name": "old_schema",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G5-E02",
+      "name": "new_schema",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G5-E03",
+      "name": "schema_diff",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G5-E04",
+      "name": "compatibility_adr",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G5-E05",
+      "name": "legacy_fixtures",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G5-E06",
+      "name": "compatibility_tests",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G5-E07",
+      "name": "rollback_evidence",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "G5-C01",
+      "requirement": "Cambios contractuales (schemas/ \"1.0.0\"/\"2.0.0\", p. ej. VisualObservation.renderer) documentados en ADR",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G5-C02",
+      "requirement": "Versiones desconocidas rechazadas sin coerción silenciosa",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G5-C03",
+      "requirement": "Migración explícita o rechazo probado con fixtures legacy",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G5-C04",
+      "requirement": "Rollback o recuperación documentados y probados",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    }
+  ]
+}

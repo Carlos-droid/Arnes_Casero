@@ -1,0 +1,21 @@
+{
+  "synthetic_example": true,
+  "project": "Arnes7",
+  "milestone": "M1",
+  "core_version": "7.1.5",
+  "fix_id": "M1-FIX-0001",
+  "defect_id": "M1-DEF-0001",
+  "status": "FIXED_PENDING_RETEST",
+  "root_cause": "Ejemplo sintético de causa raíz documentada antes del retest independiente.",
+  "fix_commit_sha": null,
+  "diff_sha256": null,
+  "specific_test_path": null,
+  "history": [
+    {
+      "status": "FIXED_PENDING_RETEST",
+      "actor": "author-example",
+      "utc": null,
+      "note": "Ejemplo sintético en espera de retest independiente por el revisor."
+    }
+  ]
+}

@@ -31,6 +31,7 @@ from harness7.contracts import (
     ControllerDecision,
     CriterionVerdict,
     DatabaseSubject,
+    ExecutionMode,
     ExecutorLedger,
     FileSubject,
     IngestionLimits,
@@ -51,6 +52,7 @@ from harness7.crypto import (
     utc_now_z,
 )
 from harness7.evidence import EvidenceEmitter
+from harness7.live_agent import DirectApiBlockedError
 from harness7.oracles.core_oracles import (
     CORE_ORACLE_VERSION,
     E2E01_ORACLE_ID,
@@ -174,12 +176,18 @@ def run_task_spec(
     plugin_manifest_path: Path | None = None,
     pinned_manifest_hashes: dict[str, str] | None = None,
     require_network_namespace: bool = False,
+    skip_direct_api: bool = False,
 ) -> CliRunResult:
     """
     Ejecuta una TaskSpec de extremo a extremo sobre el núcleo Arnés 7.1.5:
     AcceptanceService -> HarnessController -> ExecutionSupervisor/Worker ->
     EvidenceEmitter -> SemanticVerifier -> CampaignAggregator.
     """
+    if skip_direct_api and spec.mode == ExecutionMode.LIVE_REMOTE:
+        raise DirectApiBlockedError(
+            "Modo --runtime antigravity activo: las llamadas HTTP directas en "
+            "ExecutionMode.LIVE_REMOTE están bloqueadas por política."
+        )
     work_dir.mkdir(parents=True, exist_ok=True)
     schemas_dir = work_dir / "schemas"
     generate_schemas(schemas_dir)
@@ -934,6 +942,7 @@ def main(argv: list[str] | None = None) -> int:
         work_dir=args.work_dir,
         plugin_manifest_path=args.plugin_manifest,
         pinned_manifest_hashes=pinned,
+        skip_direct_api=runtime_info.skip_direct_api,
     )
     summary = {
         "run_id": result.run_id,

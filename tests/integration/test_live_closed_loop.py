@@ -9,6 +9,8 @@ import pytest
 
 from harness7.adapters.llm_remote import RemoteLLMConfig
 from harness7.aggregator import CampaignAggregator, CatalogRequirementSpec
+from harness7.cli import main as cli_main
+from harness7.cli import run_task_spec
 from harness7.contracts import (
     ArtifactKind,
     DataClass,
@@ -17,10 +19,12 @@ from harness7.contracts import (
     LevelDecision,
     SignerEntry,
     SignerRole,
+    TaskSpec,
     TrustPolicy,
 )
 from harness7.crypto import generate_ed25519_keypair_hex, sha256_hex
-from harness7.live_agent import LiveAnimationRunner
+from harness7.live_agent import DirectApiBlockedError
+from plugins.animation.live_runner import LiveAnimationRunner
 from plugins.animation.renderers.canvas2d import render_canvas2d_html
 from plugins.animation.schema import SceneSpec
 
@@ -190,3 +194,94 @@ def test_live_closed_loop_repairs_from_verify_feedback_and_achieves_live_accepte
     )
     assert cr.core == LevelDecision.ACCEPTED
     assert cr.live == LevelDecision.ACCEPTED
+
+
+def test_runtime_antigravity_skip_direct_api_blocks_all_outbound_http(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """
+    Regresión PRE-04: con `--runtime antigravity` (`skip_direct_api=True`),
+    tanto `LiveAnimationRunner` como `run_task_spec` y la CLI deben fallar
+    cerrado sin emitir ni una sola petición HTTP saliente.
+    """
+    monkeypatch.setenv("TEST_LIVE_LOOP_KEY", "sk-should-never-be-called")
+    hits = {"count": 0}
+
+    class _TrapHandler(BaseHTTPRequestHandler):
+        def do_POST(self) -> None:
+            hits["count"] += 1
+            self.send_response(500)
+            self.end_headers()
+
+        def do_GET(self) -> None:
+            hits["count"] += 1
+            self.send_response(500)
+            self.end_headers()
+
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+    server = HTTPServer(("127.0.0.1", 0), _TrapHandler)
+    port = server.server_port
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+
+    try:
+        manifest_sha = sha256_hex(MANIFEST_PATH.read_bytes())
+        runner = LiveAnimationRunner(
+            llm_config=RemoteLLMConfig(
+                model="deepseek/deepseek-chat",
+                api_base=f"http://127.0.0.1:{port}/v1",
+                api_key_env="TEST_LIVE_LOOP_KEY",
+                timeout_seconds=5.0,
+            ),
+            plugin_manifest_path=MANIFEST_PATH,
+            pinned_manifest_sha256=manifest_sha,
+            max_attempts=1,
+            require_network_namespace=False,
+            skip_direct_api=True,
+        )
+        with pytest.raises(DirectApiBlockedError):
+            runner.run(
+                campaign_id="camp-blocked",
+                run_id="run-blocked-1",
+                goal="Genera bouncing_ball.html",
+                work_dir=tmp_path / "blocked_runner",
+            )
+
+        spec = TaskSpec(
+            campaign_id="camp-cli-blocked",
+            run_id="run-cli-blocked-1",
+            task_id="task-1",
+            trace_id="trace-1",
+            application_id="files-app",
+            profile_id="files-json",
+            mode=ExecutionMode.LIVE_REMOTE,
+            target_resource="config.json",
+        )
+        with pytest.raises(DirectApiBlockedError):
+            run_task_spec(
+                spec,
+                work_dir=tmp_path / "blocked_cli_fn",
+                skip_direct_api=True,
+            )
+
+        spec_path = tmp_path / "task_live.json"
+        spec_path.write_text(spec.model_dump_json(indent=2), encoding="utf-8")
+        with pytest.raises(DirectApiBlockedError):
+            cli_main(
+                [
+                    "--task-spec",
+                    str(spec_path),
+                    "--work-dir",
+                    str(tmp_path / "blocked_cli_main"),
+                    "--runtime",
+                    "antigravity",
+                ]
+            )
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    assert hits["count"] == 0

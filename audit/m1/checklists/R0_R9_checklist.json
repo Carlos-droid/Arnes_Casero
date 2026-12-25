@@ -1,0 +1,129 @@
+{
+  "project": "Arnes7",
+  "milestone": "M1",
+  "contract_version": "2.0.0",
+  "core_version": "7.1.5",
+  "status": "NOT_EVALUATED",
+  "steps": [
+    {
+      "step_id": "R0",
+      "title": "Congelar baseline",
+      "role": "Autor",
+      "instructions": "Crear commit/tag inmutable tras Fase A+B; calcular SHA-256 de src/, schemas/, tests/, plugins/, policy/, pyproject.toml, AGENTS.md; registrar UTC.",
+      "required_output": "commit/tag, R0_baseline.json, SHA256SUMS",
+      "acceptance_criterion": "SHA y versión 7.1.5 presentes; sin cambios posteriores.",
+      "status": "NOT_EVALUATED",
+      "actor": null,
+      "completed_utc": null,
+      "evidence_ref": null
+    },
+    {
+      "step_id": "R1",
+      "title": "Asignar independencia",
+      "role": "Aprobador",
+      "instructions": "Designar revisor distinto del autor; documentar conflictos, permisos y responsabilidad.",
+      "required_output": "Declaración de independencia",
+      "acceptance_criterion": "Identidades y separación de roles acreditadas.",
+      "status": "NOT_EVALUATED",
+      "actor": null,
+      "completed_utc": null,
+      "evidence_ref": null
+    },
+    {
+      "step_id": "R2",
+      "title": "Verificar custodia",
+      "role": "Revisor",
+      "instructions": "Descargar paquete en ubicación de solo lectura; recalcular SHA-256 y comparar cada artefacto.",
+      "required_output": "Registro de comparación y cadena de custodia",
+      "acceptance_criterion": "Todos los hashes coinciden; discrepancias abren defecto.",
+      "status": "NOT_EVALUATED",
+      "actor": null,
+      "completed_utc": null,
+      "evidence_ref": null
+    },
+    {
+      "step_id": "R3",
+      "title": "Reproducir instalación y tests",
+      "role": "Revisor",
+      "instructions": "Crear venv limpio, desactivar red, instalar wheelhouse con hashes, ejecutar suite y guardar logs.",
+      "required_output": "pip log, JUnit XML, exit codes",
+      "acceptance_criterion": "G1 y G2 con evidencia reproducible.",
+      "status": "NOT_EVALUATED",
+      "actor": null,
+      "completed_utc": null,
+      "evidence_ref": null
+    },
+    {
+      "step_id": "R4",
+      "title": "Inspección estática",
+      "role": "Revisor",
+      "instructions": "Comparar JSON Schema con validación runtime; revisar imports (núcleo agnóstico), $ref remotos, permisos, secretos y dependencias.",
+      "required_output": "Informe de revisión estática",
+      "acceptance_criterion": "Sin hallazgos críticos/altos sin resolver.",
+      "status": "NOT_EVALUATED",
+      "actor": null,
+      "completed_utc": null,
+      "evidence_ref": null
+    },
+    {
+      "step_id": "R5",
+      "title": "Pruebas adversariales",
+      "role": "Revisor",
+      "instructions": "Ejecutar corpus G4 (64 KiB, profundidad 32, $ref externos, fases/política, allowlist); medir efectos y registrar semillas.",
+      "required_output": "Casos JSONL y logs",
+      "acceptance_criterion": "Todo inválido falla cerrado, sin efectos laterales.",
+      "status": "NOT_EVALUATED",
+      "actor": null,
+      "completed_utc": null,
+      "evidence_ref": null
+    },
+    {
+      "step_id": "R6",
+      "title": "Trazabilidad y defectos",
+      "role": "Revisor",
+      "instructions": "Vincular criterio -> código -> test -> evidencia; abrir defectos con severidad y reproducción.",
+      "required_output": "Matriz y defects.jsonl",
+      "acceptance_criterion": "Todos los criterios cubiertos o INSUFFICIENT explícito.",
+      "status": "NOT_EVALUATED",
+      "actor": null,
+      "completed_utc": null,
+      "evidence_ref": null
+    },
+    {
+      "step_id": "R7",
+      "title": "Correcciones y retests",
+      "role": "Autor y Revisor",
+      "instructions": "Autor corrige en nuevo commit; revisor reproduce fallo antiguo, test específico nuevo y suite completa.",
+      "required_output": "fixes.jsonl, regressions.jsonl, diff y logs",
+      "acceptance_criterion": "Cero regresiones y cero defectos altos/críticos abiertos.",
+      "status": "NOT_EVALUATED",
+      "actor": null,
+      "completed_utc": null,
+      "evidence_ref": null
+    },
+    {
+      "step_id": "R8",
+      "title": "Dictamen",
+      "role": "Revisor y Aprobador",
+      "instructions": "Evaluar G1–G6 y firmar ACCEPTED, REJECTED o INSUFFICIENT, indicando exclusiones.",
+      "required_output": "Acta y aprobación verificable",
+      "acceptance_criterion": "ACCEPTED solo si todas las puertas son PASS.",
+      "status": "NOT_EVALUATED",
+      "actor": null,
+      "completed_utc": null,
+      "evidence_ref": null
+    },
+    {
+      "step_id": "R9",
+      "title": "Archivo",
+      "role": "Custodio",
+      "instructions": "Guardar EvidenceBundle de solo lectura con índice, hashes, acta, retests, retención y ruta de custodia.",
+      "required_output": "Manifiesto final y ubicación",
+      "acceptance_criterion": "Acceso, integridad y retención confirmados.",
+      "status": "NOT_EVALUATED",
+      "actor": null,
+      "completed_utc": null,
+      "evidence_ref": null
+    }
+  ]
+}

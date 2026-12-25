@@ -40,10 +40,8 @@
       "type": "string"
     },
     "renderer": {
-      "enum": [
-        "canvas2d",
-        "threejs"
-      ],
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
       "title": "Renderer",
       "type": "string"
     },

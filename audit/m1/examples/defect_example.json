@@ -1,0 +1,22 @@
+{
+  "synthetic_example": true,
+  "project": "Arnes7",
+  "milestone": "M1",
+  "core_version": "7.1.5",
+  "defect_id": "M1-DEF-0001",
+  "gate_id": "G4",
+  "criterion_id": "G4-C01",
+  "severity": "HIGH",
+  "status": "NEW",
+  "baseline_sha": null,
+  "summary": "Ejemplo sintético de registro de defecto (no representa un fallo real ni acredita auditoría).",
+  "reproduction_command": null,
+  "history": [
+    {
+      "status": "NEW",
+      "actor": "reviewer-example",
+      "utc": null,
+      "note": "Ejemplo sintético de alta de defecto en modo append-only."
+    }
+  ]
+}

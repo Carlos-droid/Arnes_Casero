@@ -1,0 +1,136 @@
+{
+  "project": "Arnes7",
+  "milestone": "M1",
+  "gate_id": "G1",
+  "gate_name": "Regresión histórica",
+  "contract_version": "2.0.0",
+  "core_version": "7.1.5",
+  "status": "NOT_EVALUATED",
+  "pass_rule": "Equivalencia demostrada o excepción formal firmada; cero alteraciones al código histórico.",
+  "review": {
+    "decision": "INSUFFICIENT",
+    "reviewer_id": null,
+    "approval_ref": null,
+    "reviewed_utc": null
+  },
+  "evidence": [
+    {
+      "id": "G1-E01",
+      "name": "original_v0_1_source",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G1-E02",
+      "name": "original_v0_1_tests",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G1-E03",
+      "name": "original_sha256",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G1-E04",
+      "name": "original_execution_log",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G1-E05",
+      "name": "adapted_execution_log",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G1-E06",
+      "name": "case_comparison",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G1-E07",
+      "name": "approved_exception_or_diff",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "G1-C01",
+      "requirement": "Baseline histórico íntegro identificado",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G1-C02",
+      "requirement": "Casos originales ejecutados o excepción aprobada",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G1-C03",
+      "requirement": "Comportamientos equivalentes y desviaciones documentadas",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G1-C04",
+      "requirement": "No se modifica código histórico para fabricar PASS",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    }
+  ]
+}

@@ -2,6 +2,22 @@
 
 Registro cronológico de cambios, mejoras y correcciones del proyecto.
 
+## [Pre-R0 y Paquete de Auditoría M1 (v1.8)] - 2026-12-23
+
+### Changed (Fase A — Limpieza de Núcleo Agnóstico Pre-R0)
+- **PRE-01:** Desacoplado [live_agent.py](src/harness7/live_agent.py) de `plugins.animation`; movido `LiveAnimationRunner` y `evaluate_html_samples_an02` a [plugins/animation/live_runner.py](plugins/animation/live_runner.py) y actualizados los consumidores (`evals/benchmarks/orchestrate_ab_suite.py`, `tests/integration/test_live_closed_loop.py`).
+- **PRE-02:** Desacoplado [agentfixer.py](src/harness7/agentfixer.py) de la taxonomía de cómic; movidos `ComicFailureCategory`/`FailureCategory`, `COMIC_FAILURE_CATALOG` y `diagnose_comic_failures` a [plugins/comic/fixer.py](plugins/comic/fixer.py).
+- **PRE-03:** Generalizado `VisualObservation.renderer` en [contracts.py](src/harness7/contracts.py) a `str` no vacío con patrón seguro (`^[a-z0-9][a-z0-9._-]{0,63}$`), regenerados los 22 esquemas en `schemas/` y documentada la retrocompatibilidad en [ADR-001-visual-observation-renderer-generico.md](adr/ADR-001-visual-observation-renderer-generico.md).
+- **PRE-04:** Propagado `skip_direct_api: bool` desde `--runtime antigravity` en [cli.py](src/harness7/cli.py) hasta `run_task_spec` y `LiveAnimationRunner`, con prueba real de regresión (`0` peticiones HTTP salientes).
+- **PRE-05:** Configurado `norecursedirs` en [pyproject.toml](pyproject.toml) excluyendo `evals/ab_runs`, `evals/audit_runs` y `.playwright-browsers`.
+- Añadida guardia arquitectónica AST [test_core_is_domain_agnostic.py](tests/architecture/test_core_is_domain_agnostic.py).
+
+### Added (Fase B — Paquete de Auditoría Independiente M1 y Suite G4)
+- Especificación consolidada [SPEC_AUDITORIA_M1_V1_8_ANTIGRAVITY.md](SPEC_AUDITORIA_M1_V1_8_ANTIGRAVITY.md).
+- Paquete completo `audit/m1/` (`README.md`, `REVIEW_RULES.md`, `templates/G1_template.json..G5_template.json`, `checklists/R0_R9_checklist.{json,csv}`, `examples/{defect,correction,regression}_example.json` con `"synthetic_example": true`, y `SHA256SUMS.json` en estado `NOT_EVALUATED`/`INSUFFICIENT`).
+- Herramienta determinista [scripts/audit_m1_tools.py](scripts/audit_m1_tools.py) (`checksums [--verify]` y `freeze-r0` escribiendo fuera de `audit/m1/` en `evals/audit_runs/<timestamp>/`).
+- Suite adversarial real G4 [test_g4_adversarial_boundaries.py](tests/security/test_g4_adversarial_boundaries.py) y verificación de integridad del paquete M1 [test_audit_m1_package.py](tests/contracts/test_audit_m1_package.py).
+
 ## [Fase 5 — Antigravity Host, AgentFixer y Plugin `comic`] - 2026-12-16
 
 ### Added

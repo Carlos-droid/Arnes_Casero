@@ -1,0 +1,124 @@
+{
+  "project": "Arnes7",
+  "milestone": "M1",
+  "gate_id": "G2",
+  "gate_name": "Instalación reproducible",
+  "contract_version": "2.0.0",
+  "core_version": "7.1.5",
+  "status": "NOT_EVALUATED",
+  "pass_rule": "Instalación offline reproducible desde requirements.lock derivado de uv.lock y suite exit 0.",
+  "review": {
+    "decision": "INSUFFICIENT",
+    "reviewer_id": null,
+    "approval_ref": null,
+    "reviewed_utc": null
+  },
+  "evidence": [
+    {
+      "id": "G2-E01",
+      "name": "python_platform",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G2-E02",
+      "name": "requirements_hash_locked",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G2-E03",
+      "name": "wheelhouse_manifest",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G2-E04",
+      "name": "offline_install_log",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G2-E05",
+      "name": "sbom",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G2-E06",
+      "name": "clean_test_log",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "G2-C01",
+      "requirement": "Todas las dependencias directas y transitivas con hashes (uv export --format requirements-txt --locked)",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G2-C02",
+      "requirement": "Instalación --no-index --require-hashes sin red",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G2-C03",
+      "requirement": "Instalación y suite exit 0 en entorno limpio",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G2-C04",
+      "requirement": "Wheelhouse autorizado y SBOM archivado",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    }
+  ]
+}

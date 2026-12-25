@@ -7,3 +7,13 @@ __pycache__/
 .ruff_cache/
 debug.log
 evals/benchmarks/out*/
+
+# Credentials & environment variables
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+token.json
+

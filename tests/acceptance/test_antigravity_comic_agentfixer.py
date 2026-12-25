@@ -6,16 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from harness7.agentfixer import (
-    FailureCategory,
-    FailureDetection,
-    diagnose_and_recommend,
-)
+from harness7.agentfixer import FailureDetection
 from harness7.contracts import DataClass
 from harness7.crypto import sha256_hex
 from harness7.learning import LearningRegistry
 from harness7.plugins import PluginError, PluginLoader
 from harness7.runtime_env import RuntimeHost, detect_runtime_environment
+from plugins.comic.fixer import FailureCategory, diagnose_comic_failures
 from plugins.comic.oracles import (
     evaluate_cm01_scene_state,
     evaluate_cm02_plate_structure,
@@ -165,7 +162,7 @@ def test_comic_oracles_and_agentfixer_learning_loop(tmp_path: Path) -> None:
         evidence="Sillón ámbar apareció a la derecha en lugar de izquierda",
         rule_based=False,
     )
-    report = diagnose_and_recommend(
+    report = diagnose_comic_failures(
         run_id="run-comic-p02",
         detections=[*cm02_fail.detections, extra_visual],
         learning_registry=registry,

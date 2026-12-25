@@ -1,0 +1,132 @@
+{
+  "project": "Arnes7",
+  "milestone": "M1",
+  "gate_id": "G4",
+  "gate_name": "Pruebas adversariales",
+  "contract_version": "2.0.0",
+  "core_version": "7.1.5",
+  "status": "NOT_EVALUATED",
+  "pass_rule": "Todo input inválido falla cerrado sin efectos laterales ni red; semillas reproducibles.",
+  "review": {
+    "decision": "INSUFFICIENT",
+    "reviewer_id": null,
+    "approval_ref": null,
+    "reviewed_utc": null
+  },
+  "evidence": [
+    {
+      "id": "G4-E01",
+      "name": "corpus_manifest",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G4-E02",
+      "name": "boundary_logs",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G4-E03",
+      "name": "no_side_effect_log",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G4-E04",
+      "name": "remote_ref_block_log",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G4-E05",
+      "name": "fuzz_log",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    },
+    {
+      "id": "G4-E06",
+      "name": "negative_results",
+      "result": "MISSING",
+      "path": null,
+      "sha256": null,
+      "baseline_sha": null,
+      "producer_id": null,
+      "captured_utc": null,
+      "command": null,
+      "exit_code": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "G4-C01",
+      "requirement": "Límites de bytes 65535/65536/65537 y profundidad 31/32/33",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G4-C02",
+      "requirement": "NaN, Infinity, claves duplicadas, tipos ajenos a JSON y Unicode controlados",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G4-C03",
+      "requirement": "Transiciones inválidas, POLICY_LOOP/STUCK, tool no autorizada y $ref externo rechazados",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G4-C04",
+      "requirement": "Sin efectos laterales no autorizados ni acceso remoto",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    },
+    {
+      "id": "G4-C05",
+      "requirement": "Semillas, entorno y resultados reproducibles",
+      "expected": "PASS with independently verified evidence",
+      "actual": null,
+      "status": "NOT_EVALUATED",
+      "evidence_ids": []
+    }
+  ]
+}

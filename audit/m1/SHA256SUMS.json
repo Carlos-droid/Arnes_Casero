@@ -1,0 +1,22 @@
+{
+  "project": "Arnes7",
+  "milestone": "M1",
+  "core_version": "7.1.5",
+  "contract_version": "2.0.0",
+  "root": "audit/m1",
+  "algorithm": "sha256",
+  "files": {
+    "README.md": "3360928cd693df24ae3d11cd05ffb9701e041964d89e28a3e7537a66424a31bc",
+    "REVIEW_RULES.md": "7592bcf47c959aa67b2f838fc9ebcd56f42b6d4476737f9c0a106ce9d266a682",
+    "checklists/R0_R9_checklist.csv": "530404695df5844b9d75afc57f7617d484b08c887fc1e810e9c439915fd623bb",
+    "checklists/R0_R9_checklist.json": "81f8600400996fc03edbfc8942d14cb96ccd9421e96c457c2a068f42d934a7c1",
+    "examples/correction_example.json": "7ce6febbc336677b0b67bbaca4af0b1ea4ff755cbc1a526f4d111e1789cfe069",
+    "examples/defect_example.json": "d0f9071267bbae1c7265ae058ed119610a0e76f869d68d3fcbf3418792b52d50",
+    "examples/regression_example.json": "d5aa5ca812e925f06c6877eb42bb508f104a19d9e81158e62c40160fffe68580",
+    "templates/G1_template.json": "b6935a5e33d0063c9b29163a68865722462bb85d79c14ca175a6567547cb216b",
+    "templates/G2_template.json": "946cde40cbf54dd958b7c905ce2850e2adb8e51b3078eb713d08ecf7a9a9d5a3",
+    "templates/G3_template.json": "fbba033c9a29153e1b6ec415a0ec7e89a1775071b3aeee6eb948c8506d1f1e2f",
+    "templates/G4_template.json": "63e753e6be6cdaec2e115d89af4a2cfce84fc0476c3f0124df7846046ce83449",
+    "templates/G5_template.json": "4da07ec77ce8a7ae172d002799acb55bb37ec7c57952cb74b8e951bcc75073a3"
+  }
+}

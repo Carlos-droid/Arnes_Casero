@@ -4,8 +4,9 @@ import struct
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from harness7.agentfixer import FailureCategory, FailureDetection
+from harness7.agentfixer import FailureDetection
 from harness7.contracts import StrictModel
+from plugins.comic.fixer import FailureCategory
 from plugins.comic.schema import ComicSceneState
 
 

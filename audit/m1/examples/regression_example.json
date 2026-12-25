@@ -1,0 +1,18 @@
+{
+  "synthetic_example": true,
+  "project": "Arnes7",
+  "milestone": "M1",
+  "core_version": "7.1.5",
+  "regression_id": "M1-REG-0001",
+  "defect_id": "M1-DEF-0001",
+  "fix_id": "M1-FIX-0001",
+  "execution_status": "NOT_EXECUTED",
+  "decision": "INSUFFICIENT",
+  "baseline_sha": null,
+  "reproduced_before_fix": null,
+  "passed_after_fix": null,
+  "full_suite_exit_code": null,
+  "evidence_sha256": null,
+  "reviewer_id": null,
+  "reviewed_utc": null
+}
