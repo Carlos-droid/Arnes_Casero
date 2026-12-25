@@ -1,0 +1,38 @@
+{
+  "regression_id": "REG-002",
+  "title": "FrontierPackage rejects unknown schema_version without silent coercion",
+  "rule_ref": "AGENTS.md Rule 5 / M1 G5-C02",
+  "kind": "frontier_reject_unknown_version",
+  "input": {
+    "package": {
+      "schema_version": "9.9.9",
+      "package_id": "pkg-reg-002",
+      "goal": "Reject unknown version",
+      "constraints": [],
+      "acceptance_criteria": ["E2E-01"],
+      "provenance": {
+        "producer_id": "reg-suite",
+        "model_name": "deterministic",
+        "created_at": "2026-12-25T12:00:00Z"
+      },
+      "task_spec": {
+        "schema_version": "1.0.0",
+        "campaign_id": "camp-reg",
+        "run_id": "run-reg-002",
+        "task_id": "task-reg-002",
+        "trace_id": "trace-reg-002",
+        "application_id": "app-core",
+        "profile_id": "files-json",
+        "environment": "ci-local",
+        "data_class": "internal",
+        "mode": "SCRIPTED",
+        "target_resource": "config.json",
+        "payload": {}
+      }
+    }
+  },
+  "expected": {
+    "rejected": true,
+    "error_contains": "schema_version no soportada"
+  }
+}

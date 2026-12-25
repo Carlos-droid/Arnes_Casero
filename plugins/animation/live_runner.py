@@ -141,7 +141,12 @@ def evaluate_html_samples_an02(
     for item in raw_samples:
         t_val = float(item["t_s"] if "t_s" in item else item["t"])
         y_val = float(item["y_m"] if "y_m" in item else item["y"])
-        vy_val = float(item["vy_mps"] if "vy_mps" in item else item["vy"])
+        vy_raw = (
+            item["vy_mps"]
+            if "vy_mps" in item
+            else item["vy_m_s"] if "vy_m_s" in item else item["vy"]
+        )
+        vy_val = float(vy_raw)
         rest_val = bool(
             item["rest"]
             if "rest" in item
@@ -489,9 +494,18 @@ class LiveAnimationRunner:
                         '<script src="./three.min.js"></script> local. Calcula '
                         "`const SAMPLES` con un bucle determinista en JS (no "
                         "escribas cientos de líneas JSON a mano) y exponlo en "
-                        "`window.__HARNESS_SAMPLES__ = SAMPLES`. Asegura que #reset "
-                        "deje `frameIndex=0`, `t_s=0` y `playing=false`. El arnés "
-                        "calculará automáticamente el hash SHA-256 de la CSP."
+                        "`window.__HARNESS_SAMPLES__ = SAMPLES`. Cada muestra debe "
+                        "tener `{t_s, y_m, vy_mps, at_rest}`. Usa integración "
+                        "analítica por subpaso de impacto en SI con "
+                        f"y0={scene.brief.height_m}, g={scene.brief.gravity}, "
+                        f"e={scene.brief.restitution}, dt={scene.brief.dt_s}, "
+                        f"duration_s={scene.brief.duration_s}, "
+                        "rest_velocity_eps=0.05: si y_next<0 calcula "
+                        "t_hit=(vy+Math.sqrt(Math.max(0,vy*vy+2*g*y)))/g, "
+                        "v_rebound=-e*(vy-g*t_hit); si v_rebound<0.05 fija "
+                        "y=0, vy=0, at_rest=true y detén el rebote. Asegura que "
+                        "#reset deje `frameIndex=0`, `t_s=0` y `playing=false`. "
+                        "El arnés calculará automáticamente el hash SHA-256 de la CSP."
                     ),
                     user_prompt=prompt,
                     data_class=data_class,
@@ -592,7 +606,13 @@ class LiveAnimationRunner:
 
             issues: list[str] = []
             if an02_v != "PASS":
-                issues.append(f"- AN-02 ({an02_v}): {an02_r}")
+                issues.append(
+                    f"- AN-02 ({an02_v}): {an02_r}. "
+                    "Corrige el bucle JS de física usando subpaso analítico de "
+                    "impacto (t_hit=(vy+Math.sqrt(Math.max(0,vy*vy+2*g*y)))/g, "
+                    "v_rebound=-e*(vy-g*t_hit)) y fijando y_m=0, vy_mps=0, "
+                    "at_rest=true en cuanto v_rebound < 0.05."
+                )
             if an03_v != "PASS":
                 issues.append(f"- AN-03 ({an03_v}): {', '.join(an03_f)}")
             if an04_v != "PASS":

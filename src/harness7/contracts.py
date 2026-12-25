@@ -547,3 +547,32 @@ class TaskSpec(StrictModel):
     mode: ExecutionMode = ExecutionMode.SCRIPTED
     target_resource: str
     payload: dict[str, Any] = Field(default_factory=dict)
+
+
+class FrontierBudget(StrictModel):
+    max_attempts: int = Field(default=3, ge=1, le=10)
+    max_tool_calls: int = Field(default=32, ge=1, le=500)
+    timeout_seconds: int = Field(default=120, ge=5, le=3600)
+
+
+class FrontierProvenance(StrictModel):
+    producer_id: str = Field(min_length=1, max_length=128)
+    model_name: str = Field(min_length=1, max_length=128)
+    created_at: str = Field(min_length=10, max_length=64)
+    source_commit: str | None = Field(default=None, max_length=64)
+
+
+class FrontierPackage(StrictModel):
+    """
+    Contrato versionado frontera -> arnés (v1.0.0).
+    Envuelve TaskSpec sin romper taskspec-1.0.0.schema.json (G5).
+    """
+
+    schema_version: Literal["1.0.0"] = "1.0.0"
+    package_id: str = Field(min_length=1, pattern=r"^[a-zA-Z0-9._-]{1,128}$")
+    goal: str = Field(min_length=1, max_length=4000)
+    constraints: list[str] = Field(default_factory=list)
+    acceptance_criteria: list[str] = Field(min_length=1)
+    budget: FrontierBudget = Field(default_factory=FrontierBudget)
+    provenance: FrontierProvenance
+    task_spec: TaskSpec

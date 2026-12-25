@@ -1,0 +1,14 @@
+{
+  "regression_id": "REG-004",
+  "title": "Recovery reconciles UNKNOWN_EFFECT across all three deterministic states",
+  "rule_ref": "AGENTS.md Rule 5 / O-01",
+  "kind": "recovery_unknown_effect",
+  "input": {
+    "call_id": "call-reg-004"
+  },
+  "expected": {
+    "not_applied": true,
+    "applied_reconciled": true,
+    "unexplained_escalated": true
+  }
+}

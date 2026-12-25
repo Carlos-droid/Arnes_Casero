@@ -1,0 +1,40 @@
+{
+  "regression_id": "REG-001",
+  "title": "FrontierPackage rejects remote $ref without side effects",
+  "rule_ref": "AGENTS.md Rule 5 / M1 G4-C03",
+  "kind": "frontier_reject_remote_ref",
+  "input": {
+    "package": {
+      "schema_version": "1.0.0",
+      "package_id": "pkg-reg-001",
+      "goal": "Reject remote ref",
+      "constraints": ["no-external-network"],
+      "acceptance_criteria": ["E2E-01"],
+      "provenance": {
+        "producer_id": "reg-suite",
+        "model_name": "deterministic",
+        "created_at": "2026-12-25T12:00:00Z"
+      },
+      "task_spec": {
+        "schema_version": "1.0.0",
+        "campaign_id": "camp-reg",
+        "run_id": "run-reg-001",
+        "task_id": "task-reg-001",
+        "trace_id": "trace-reg-001",
+        "application_id": "app-core",
+        "profile_id": "files-json",
+        "environment": "ci-local",
+        "data_class": "internal",
+        "mode": "SCRIPTED",
+        "target_resource": "config.json",
+        "payload": {
+          "$ref": "https://evil.example/schema.json"
+        }
+      }
+    }
+  },
+  "expected": {
+    "rejected": true,
+    "error_contains": "Referencia externa"
+  }
+}

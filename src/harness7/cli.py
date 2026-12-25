@@ -916,10 +916,16 @@ def _verify_and_aggregate(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="CLI de Arnés 7.1.5 para ejecutar una TaskSpec verificable"
+        description=(
+            "CLI de Arnés 7.1.5 para ejecutar una TaskSpec o FrontierPackage "
+            "verificable"
+        )
     )
-    parser.add_argument("--task-spec", type=Path, required=True)
+    source_group = parser.add_mutually_exclusive_group(required=True)
+    source_group.add_argument("--task-spec", type=Path, default=None)
+    source_group.add_argument("--frontier-package", type=Path, default=None)
     parser.add_argument("--work-dir", type=Path, required=True)
+    parser.add_argument("--telemetry-dir", type=Path, default=None)
     parser.add_argument("--plugin-manifest", type=Path, default=None)
     parser.add_argument("--manifest-sha256", type=str, default=None)
     parser.add_argument(
@@ -931,12 +937,65 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     runtime_info = detect_runtime_environment(mode=args.runtime)
-    spec = TaskSpec.model_validate_json(args.task_spec.read_text(encoding="utf-8"))
     pinned: dict[str, str] = {}
     if args.plugin_manifest is not None and args.manifest_sha256 is not None:
         raw_manifest = json.loads(args.plugin_manifest.read_text(encoding="utf-8"))
         pinned[str(raw_manifest["plugin_id"])] = str(args.manifest_sha256)
 
+    if args.frontier_package is not None:
+        from harness7.frontier import (
+            FrontierValidationError,
+            validate_frontier_package_file,
+        )
+        from harness7.vertical_core import run_frontier_vertical
+
+        try:
+            validated = validate_frontier_package_file(args.frontier_package)
+        except FrontierValidationError as exc:
+            print(
+                json.dumps(
+                    {"error": "FRONTIER_VALIDATION_FAILED", "message": str(exc)},
+                    indent=2,
+                    sort_keys=True,
+                )
+            )
+            return 2
+
+        tel_dir = (
+            args.telemetry_dir
+            if args.telemetry_dir is not None
+            else args.work_dir.resolve().parent
+            / f".arnes7-telemetry-{validated.package.package_id}"
+        )
+        v_result = run_frontier_vertical(
+            validated,
+            work_dir=args.work_dir,
+            telemetry_dir=tel_dir,
+            runtime_host=runtime_info.host.value,
+            skip_direct_api=runtime_info.skip_direct_api,
+            plugin_manifest_path=args.plugin_manifest,
+            pinned_manifest_hashes=pinned,
+        )
+        v_summary = {
+            "package_id": v_result.package_id,
+            "package_sha256": v_result.package_sha256,
+            "run_id": v_result.run_id,
+            "profile_id": v_result.profile_id,
+            "runtime_host": runtime_info.host.value,
+            "skip_direct_api": runtime_info.skip_direct_api,
+            "attempts": v_result.attempts,
+            "verify_returns": v_result.verify_returns,
+            "core": v_result.cli_result.campaign_report.core.value,
+            "live": v_result.cli_result.campaign_report.live.value,
+            "recovery_outcome": v_result.recovery_outcome,
+            "telemetry_jsonl": str(v_result.telemetry.jsonl_path),
+            "run_summary": str(v_result.telemetry.summary_path),
+            "telemetry_sha256": v_result.telemetry.telemetry_sha256,
+        }
+        print(json.dumps(v_summary, indent=2, sort_keys=True))
+        return 0 if v_result.cli_result.campaign_report.core.value == "ACCEPTED" else 1
+
+    spec = TaskSpec.model_validate_json(args.task_spec.read_text(encoding="utf-8"))
     result = run_task_spec(
         spec,
         work_dir=args.work_dir,

@@ -1,0 +1,66 @@
+name: M1 Independent Verification (G3)
+
+on:
+  push:
+    branches: ["main", "feat/*"]
+    tags: ["m1-r0-*"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  m1-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout frozen commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: false
+
+      - name: Sync locked dependencies
+        run: uv sync --frozen --extra dev --extra visual
+
+      - name: Install Chromium for visual verification
+        run: uv run --no-sync playwright install --with-deps chromium
+
+      - name: Verify M1 package integrity (SHA256SUMS)
+        run: uv run --no-sync python scripts/audit_m1_tools.py checksums --verify
+
+      - name: Static checks (ruff, black, mypy --strict)
+        run: |
+          uv run --no-sync ruff check src plugins tests scripts evals
+          uv run --no-sync black --check --line-length 88 src plugins tests scripts evals
+          uv run --no-sync mypy --strict src plugins tests scripts evals
+
+      - name: Run full pytest suite with JUnit XML (G3)
+        run: |
+          mkdir -p artifacts/m1-ci
+          uv run --no-sync pytest -q --junitxml=artifacts/m1-ci/junit.xml
+
+      - name: Record commit and artifact hashes (G3-C04)
+        run: |
+          echo "commit_sha=$(git rev-parse HEAD)" > artifacts/m1-ci/run_metadata.txt
+          echo "captured_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> artifacts/m1-ci/run_metadata.txt
+          sha256sum artifacts/m1-ci/junit.xml artifacts/m1-ci/run_metadata.txt > artifacts/m1-ci/SHA256SUMS.txt
+
+      - name: Upload G3 verification artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: m1-g3-evidence-${{ github.sha }}
+          path: artifacts/m1-ci/
+          retention-days: 90
