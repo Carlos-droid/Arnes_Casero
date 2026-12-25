@@ -1,0 +1,20 @@
+{
+  "protocol_id": "HERMES-DORY-01",
+  "version": "1.2",
+  "updated_at": "2026-12-25T01:13:39.002632",
+  "status": "COMPLETO_CON_CORRECCION_FECHAS",
+  "summary": {
+    "total_cod_experiments": 30,
+    "total_pytest_fixtures": 360,
+    "pilot_passed": 10,
+    "pilot_total": 10,
+    "total_runtime_seconds": 0.038613,
+    "model_downloaded": true
+  },
+  "gates": {
+    "G0": "OK",
+    "G1": "OK",
+    "G2": "OK",
+    "G3": "OK"
+  }
+}

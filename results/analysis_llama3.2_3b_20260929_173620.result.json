@@ -1,0 +1,6 @@
+{
+  "model": "llama3.2:3b",
+  "timestamp": "2026-09-29T15:41:00.362119+00:00",
+  "elapsed_seconds": 280.1,
+  "error": "timeout"
+}

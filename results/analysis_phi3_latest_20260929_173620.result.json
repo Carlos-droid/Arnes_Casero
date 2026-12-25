@@ -1,0 +1,15 @@
+{
+  "model": "phi3:latest",
+  "timestamp": "2026-09-29T15:37:46.047263+00:00",
+  "elapsed_seconds": 85.763,
+  "prompt_eval_duration_ms": 354.8,
+  "eval_duration_ms": 83379.4,
+  "total_duration_ms": 85755.6,
+  "prompt_tokens": 135,
+  "eval_tokens": 1140,
+  "total_tokens": 1275,
+  "prompt_eval_tokens_per_s": 380.4,
+  "eval_tokens_per_s": 13.7,
+  "content_preview": " Análisis Canónico de Perspectivas Financieras de Repsol S.A. para el Próximo Trimestre:   Tendencia de Precios:  Repsol ha experimentado una volatilidad reciente en el precio de sus acciones debido a la fluctuante demanda de petróleo y gas. Sin embargo, con el retorno gradual a niveles de producció",
+  "out_file": "/home/ia/workspace/results/analysis_phi3_latest_20260929_173620.json"
+}

@@ -1,0 +1,2 @@
+[2026-09-29 05:29:47] Iniciando análisis con deepseek-r1-distill-llama-8b:latest
+[2026-09-29 05:29:47] ERROR: Timeout excedido para deepseek-r1-distill-llama-8b:latest (PID 2559824)

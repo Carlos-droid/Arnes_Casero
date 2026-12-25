@@ -1,0 +1,15 @@
+{
+  "model": "gemma3n:e2b",
+  "timestamp": "2026-09-29T15:50:04.547894+00:00",
+  "elapsed_seconds": 204.055,
+  "prompt_eval_duration_ms": 286.3,
+  "eval_duration_ms": 65705.6,
+  "total_duration_ms": 204044.4,
+  "prompt_tokens": 120,
+  "eval_tokens": 2291,
+  "total_tokens": 2411,
+  "prompt_eval_tokens_per_s": 419.1,
+  "eval_tokens_per_s": 34.9,
+  "content_preview": "## Análisis Financiero Profundo de Repsol S.A. (REP.BME) - Perspectivas para el Próximo Trimestre (2024-2025)  **Advertencia:** Este análisis está basado en información pública y datos disponibles al 26 de Octubre de 2023.▁▁Es fundamental que cualquier decisión de inversión se realice con el asesora",
+  "out_file": "/home/ia/workspace/results/analysis_gemma3n_e2b_20260929_174640.json"
+}

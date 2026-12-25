@@ -1,0 +1,76 @@
+### Análisis Canónico de Repsol S.A. (REP.BME)  
+*Fecha de corte: Julio 2024 | Fuente: Informes financieros de Repsol (2023-Q1 2024), Bloomberg, Reuters, y datos macro de IEA/OPEC.*  
+
+---
+
+#### **1. Tendencias de Precios (Acciones REP.BME)**  
+- **Contexto reciente**: Tras el pico post-invasión de Ucrania (máximo histórico en marzo de 2022: ~€16,80), la acción entró en corrección debido a:  
+  - Normalización de precios del Brent (de ~$120/bbl en 2022 a ~$80-85/bbl en 2024).  
+  - Presiones por la transición energética (miedo a activos varados en upstream).  
+  - Toma de beneficios tras fuertes dividendos (rendimiento ~5-6% en 2023).  
+- **Tendencia 2024**:  
+  - **Rango operativo**: €11,50–€13,50 (YTD -2% aprox., vs. +8% del Stoxx Europe 600 Oil & Gas).  
+  - **Factores clave**:  
+    - ✅ *Positivo*: Mejora en márgenes de refinación (Q1 2024: €14,5/bbl vs. €9,2/bbl en Q1 2023) y disciplina de capex.  
+    - ❌ *Negativo*: Debilidad en gas natural europeo (precios TTF ~30% bajo máximos de 2023) y retrasos en permisos para renovables en España.  
+  - **Comparativa vs. pares**: Repsol cotiza con un **descuento del 15-20%** frente a TotalEnergies (TTE) y BP (BP.) en EV/EBITDA (5,2x vs. 6,0x promedio sector), reflejando percepción de menor exposición a renovables y mayor dependencia del gas europeo.  
+
+---
+
+#### **2. Métricas Financieras Clave**  
+| **Métrica**       | **Repsol (2023)** | **Promedio Sector (Integrated Majors)** | **Interpretación** |  
+|--------------------|-------------------|----------------------------------------|---------------------|  
+| **P/E (ttm)**      | 6,8x              | 8,5x                                   | Subvaluado históricamente (promedio 10y: 9,2x); refleja ciclicidad y preocupación por transición. |  
+| **ROE**            | 11,2%             | 10,5%                                  | Superior al sector por eficiencia en downstream y bajo costo de capital (deuda barata en EUR). |  
+| **Deuda/EBITDA**   | 0,6x              | 1,8x                                   | **Fortaleza estructural**: Deuda neta €7,5bn (EBITDA €12,1bn en 2023); margen para invertir en transición sin presión de crédito. |  
+| **Rendimiento Dividendo** | 5,9% (2023)   | 4,7%                                   | Atractivo para inversores de ingresos; payout sostenible (FCF yield ~8% en 2023). |  
+
+*Nota: Repsol mantiene política de dividendo progresivo + recompras cuando FCF > €2,5bn/año (cumplido en 2022-2023).*  
+
+---
+
+#### **3. Riesgos Geopolíticos**  
+- **Exposición crítica**:  
+  - **Gas argelino**: 30% del gas consumido en España proviene de Argelia (vía Medgaz y pipelines históricos). Tensiones diplomáticas España-Argelia (2022-2023) generaron volatilidad; Repsol mitigó mediante mayor uso de LNG y almacenamiento, pero riesgo de interrupción persiste.  
+  - **Operaciones en Latinoamérica**:  
+    - *Brasil* (upstream offshore): Riesgo regulatorio bajo Lula (revisión de contratos de partibilidad), pero Repsol tiene posición minoritaria en campos maduros (menor exposición).  
+    - *Perú* (Bloque 57, gas): Inestabilidad política y conflictos sociales retrasaron permisos; Repsol escribió-down activos en 2023 (-€300m).  
+  - **Política energética UE**:  
+    - Mecanismo de corrección del mercado eléctrico (España/Portugal) y posibles impuestos a beneficios extraordinarios (aunque Repsol evita esto por estructura de holding en NL).  
+    - *Oportunidad*: Fondos NextGen EU para hidrógeno verde (Repsol lidera consorcio en País Vasco).  
+
+---
+
+#### **4. Catalizadores Clave (12-24 meses)**  
+- **Positivos**:  
+  1. **Mejora sostenida en márgenes de refinación**: Spread Brent-WTI estable y demanda de diésel/residuos sólida (naviero, aviación). Repsol se beneficia de su complejidad de refinerías (Cartagena, Bilbao) orientadas a productos de alto valor.  
+  2. **Avances en renovables**: Objetivo de 6 GW de capacidad renovable instalada para 2027 (vs. 2,1 GW en 2023). Proyectos eólicos/solares en España (ej. Delta II) entrando en operación en 2024-2025 reducirán dependencia de gas y generarán FCF estable.  
+  3. **Retorno a accionistas**: Política de dividendo mínimo €0,80/acción + recompras flexibles si Brent > $75/bbl (escenario probable en 2024-2025).  
+- **Negativos**:  
+  - Recesión europea que afecte demanda de combustibles (riesgo bajo: consumo de petróleo en España +1,2% YoY en Q1 2024).  
+  - Fracaso en licitaciones de hidrógeno verde UE (aunque Repsol tiene cartera diversificada).  
+
+---
+
+#### **5. Valoración de Estrés (Escenarios de Petróleo Brent)**  
+*Metodología: DCF simplificado con múltiplos de salida EV/EBITDA (5,0x en caso base). Supuestos: WACC 6,5%, crecimiento perpetuo 2%.*  
+| **Escenario**   | **Precio Brent** | **EBITDA 2024E** | **Valor/acción (€)** | **vs. Precio Actual (€12,50)** |  
+|------------------|------------------|------------------|----------------------|--------------------------------|  
+| **Caso Bear**    | $60/bbl          | €9,0bn           | €9,80                | -22%                           |  
+| **Caso Base**    | $80/bbl          | €11,5bn          | €12,70               | +1,6%                          |  
+| **Caso Bull**    | $100/bbl         | €14,0bn          | €15,90               | +27%                           |  
+*Notas*:  
+- En caso bear ($60/bbl), Repsol mantiene solvencia (Deuda/EBITDA < 1,0x) gracias a bajo apalancamiento y flexibilidad de capex.  
+- El upside en caso bull está limitado por política de retorno de capital (exceso de FCF se destina a dividendos/recompras, no a reinversión agresiva).  
+
+---
+
+#### **6. Tres Ideas de Inversión**  
+**Idea 1: Juego de dividendo sostenible con cobertura contra inflación**  
+- *Tesis*: Repsol ofrece uno de los rendimientos más seguros del sector energético europeo (payout ratio < 50% de FCF) respaldado por flujo de caja estable de downstream y bajo endeudamiento. Ideal para carteras de ingresos en entorno de tipos altos.  
+- *Catalizador*: Anuncio de aumento de dividendo mínimo a €0,85/acción en resultados Q3 2024 (si Brent > $75/bbl).  
+- *Riesgo*: Recorte si Brent cae sostenidamente bajo $65/bbl (probabilidad < 20% según futuros).  
+- *Entrada*: Acciones actuales (REP.BME) con stop loss en €10,50.  
+
+**Idea 2: Opción de llamada sobre transición energética (subvaluada)**  
+- *Tesis*: El mercado descuenta casi cero valor a los negocios de renovables e hidrógeno de Repsol (EV atribuido ≈ €0). Si logra 3-4 GW renov

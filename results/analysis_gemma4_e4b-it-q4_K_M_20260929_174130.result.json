@@ -1,0 +1,6 @@
+{
+  "model": "gemma4:e4b-it-q4_K_M",
+  "timestamp": "2026-09-29T15:46:10.490622+00:00",
+  "elapsed_seconds": 280.1,
+  "error": "timeout"
+}

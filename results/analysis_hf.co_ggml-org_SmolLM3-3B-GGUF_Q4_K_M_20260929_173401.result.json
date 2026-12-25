@@ -1,0 +1,15 @@
+{
+  "model": "hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M",
+  "timestamp": "2026-09-29T15:35:47.737828+00:00",
+  "elapsed_seconds": 106.366,
+  "prompt_eval_duration_ms": 420.2,
+  "eval_duration_ms": 32631.0,
+  "total_duration_ms": 106357.9,
+  "prompt_tokens": 352,
+  "eval_tokens": 975,
+  "total_tokens": 1327,
+  "prompt_eval_tokens_per_s": 837.7,
+  "eval_tokens_per_s": 29.9,
+  "content_preview": "  ",
+  "out_file": "/home/ia/workspace/results/analysis_hf.co_ggml-org_SmolLM3-3B-GGUF_Q4_K_M_20260929_173401.json"
+}

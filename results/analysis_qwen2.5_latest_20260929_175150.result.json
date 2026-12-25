@@ -1,0 +1,15 @@
+{
+  "model": "qwen2.5:latest",
+  "timestamp": "2026-09-29T15:54:23.027019+00:00",
+  "elapsed_seconds": 152.428,
+  "prompt_eval_duration_ms": 777.4,
+  "eval_duration_ms": 72194.8,
+  "total_duration_ms": 152417.8,
+  "prompt_tokens": 135,
+  "eval_tokens": 553,
+  "total_tokens": 688,
+  "prompt_eval_tokens_per_s": 173.6,
+  "eval_tokens_per_s": 7.7,
+  "content_preview": "Para proporcionar un análisis canónico de las perspectivas financieras de Repsol S.A. (Ticker: REP.BME) para el próximo trimestre, es necesario considerar una serie de factores, incluyendo la tendencia de precios, métricas clave, exposiciones geopolíticas, riesgos y catalizadores de mejora de precio",
+  "out_file": "/home/ia/workspace/results/analysis_qwen2.5_latest_20260929_175150.json"
+}

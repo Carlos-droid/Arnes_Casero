@@ -1,0 +1,15 @@
+{
+  "model": "pedrolucas/smollm3:3b-q4_k_m",
+  "timestamp": "2026-09-29T15:35:50.281924+00:00",
+  "elapsed_seconds": 108.911,
+  "prompt_eval_duration_ms": 219.6,
+  "eval_duration_ms": 2289.0,
+  "total_duration_ms": 108900.9,
+  "prompt_tokens": 168,
+  "eval_tokens": 73,
+  "total_tokens": 241,
+  "prompt_eval_tokens_per_s": 765.0,
+  "eval_tokens_per_s": 31.9,
+  "content_preview": " El análisis canónico de las perspectivas financieras de Repsol S.A. (REP.BME) para el próximo trimestre y hacia 2025-2026 proporciona una visión detallada de la situación financiera, los riesgos y las oportunidades del gigante del petróleo y gas español.  ",
+  "out_file": "/home/ia/workspace/results/analysis_pedrolucas_smollm3_3b-q4_k_m_20260929_173401.json"
+}

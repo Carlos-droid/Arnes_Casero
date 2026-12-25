@@ -1,0 +1,6 @@
+{
+  "model": "qwen2.5:7b-64k",
+  "timestamp": "2026-09-29T15:56:30.702346+00:00",
+  "elapsed_seconds": 280.1,
+  "error": "timeout"
+}

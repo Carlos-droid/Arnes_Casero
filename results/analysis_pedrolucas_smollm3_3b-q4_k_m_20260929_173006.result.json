@@ -1,0 +1,15 @@
+{
+  "model": "pedrolucas/smollm3:3b-q4_k_m",
+  "timestamp": "2026-09-29T15:31:45.776039+00:00",
+  "elapsed_seconds": 99.052,
+  "prompt_eval_duration_ms": 246.9,
+  "eval_duration_ms": 4032.9,
+  "total_duration_ms": 99034.7,
+  "prompt_tokens": 168,
+  "eval_tokens": 105,
+  "total_tokens": 273,
+  "prompt_eval_tokens_per_s": 680.4,
+  "eval_tokens_per_s": 26.0,
+  "content_preview": " El análisis canónico de las perspectivas financieras de Repsol S.A. (REP.BME) para el próximo trimestre abarca varios aspectos clave, incluyendo la tendencia de precios, métricas financieras clave, exposiciones geopolíticas, riesgos, y catalizadores de mejora de precios para los años 2025-2026, val",
+  "out_file": "/home/ia/workspace/results/analysis_pedrolucas_smollm3_3b-q4_k_m_20260929_173006.json"
+}

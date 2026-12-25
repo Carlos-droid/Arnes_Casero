@@ -1,0 +1,6 @@
+{
+  "model": "batiai/gemma4-e2b:q4",
+  "timestamp": "2026-09-29T15:46:10.460075+00:00",
+  "elapsed_seconds": 280.1,
+  "error": "timeout"
+}

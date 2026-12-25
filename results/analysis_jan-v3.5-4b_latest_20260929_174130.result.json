@@ -1,0 +1,6 @@
+{
+  "model": "jan-v3.5-4b:latest",
+  "timestamp": "2026-09-29T15:46:10.489951+00:00",
+  "elapsed_seconds": 280.1,
+  "error": "timeout"
+}

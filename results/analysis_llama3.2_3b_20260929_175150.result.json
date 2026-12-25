@@ -1,0 +1,15 @@
+{
+  "model": "llama3.2:3b",
+  "timestamp": "2026-09-29T15:52:31.562083+00:00",
+  "elapsed_seconds": 40.963,
+  "prompt_eval_duration_ms": 298.0,
+  "eval_duration_ms": 24235.6,
+  "total_duration_ms": 40947.4,
+  "prompt_tokens": 129,
+  "eval_tokens": 514,
+  "total_tokens": 643,
+  "prompt_eval_tokens_per_s": 432.9,
+  "eval_tokens_per_s": 21.2,
+  "content_preview": "**Análisis Canónico de las Perspectivas Financieras de Repsol S.A.**  **Introducción**  Repsol S.A. es una empresa energética española que opera en la industria del petróleo y gas. Con sede en Madrid, Repsol es una de las empresas más grandes de la industria en Europa. En este análisis canónico, se ",
+  "out_file": "/home/ia/workspace/results/analysis_llama3.2_3b_20260929_175150.json"
+}

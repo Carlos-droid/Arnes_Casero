@@ -1,0 +1,2 @@
+[2026-09-29 05:01:20] Iniciando análisis con hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M
+[2026-09-29 05:01:20] ERROR: Timeout excedido para hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M (PID 2505076)

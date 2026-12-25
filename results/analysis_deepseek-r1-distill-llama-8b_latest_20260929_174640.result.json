@@ -1,0 +1,6 @@
+{
+  "model": "deepseek-r1-distill-llama-8b:latest",
+  "timestamp": "2026-09-29T15:51:20.595955+00:00",
+  "elapsed_seconds": 280.1,
+  "error": "timeout"
+}

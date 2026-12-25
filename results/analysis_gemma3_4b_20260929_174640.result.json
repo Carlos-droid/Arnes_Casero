@@ -1,0 +1,6 @@
+{
+  "model": "gemma3:4b",
+  "timestamp": "2026-09-29T15:51:20.501252+00:00",
+  "elapsed_seconds": 280.0,
+  "error": "timeout"
+}

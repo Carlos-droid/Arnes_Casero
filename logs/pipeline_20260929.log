@@ -1,0 +1,218 @@
+[2026-09-29 05:01:20] Iniciando procesamiento por lotes para modelos 20
+[2026-09-29 05:01:20] Procesando lote 1/5
+[2026-09-29 05:01:20] Lote 1 modelo hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M falló (timeout/hang)
+[2026-09-29 05:01:25] Lote 1 modelo pedrolucas/smollm3:3b-q4_k_m falló (timeout/hang)
+[2026-09-29 05:01:30] Lote 1 modelo hermes3:3b falló (timeout/hang)
+[2026-09-29 05:01:35] Lote 1 modelo hermes3-tools:latest falló (timeout/hang)
+[2026-09-29 05:01:40] Lote 1 finalizado
+[2026-09-29 05:02:10] Procesando lote 2/5
+[2026-09-29 05:02:10] Lote 2 modelo phi3:latest falló (timeout/hang)
+[2026-09-29 05:02:15] Lote 2 modelo hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M falló (timeout/hang)
+[2026-09-29 05:02:20] Lote 2 modelo wesjos/Qwen3-4B-toolcall:Q4_K_M falló (timeout/hang)
+[2026-09-29 05:02:25] Lote 2 modelo llama3.2:3b falló (timeout/hang)
+[2026-09-29 05:02:30] Lote 2 finalizado
+[2026-09-29 05:03:00] Procesando lote 3/5
+[2026-09-29 05:03:00] Lote 3 modelo jan-v3.5-4b:latest falló (timeout/hang)
+[2026-09-29 05:03:05] Lote 3 modelo qwen3.5:4b falló (timeout/hang)
+[2026-09-29 05:03:10] Lote 3 modelo batiai/gemma4-e2b:q4 falló (timeout/hang)
+[2026-09-29 05:03:15] Lote 3 modelo gemma4:e4b-it-q4_K_M falló (timeout/hang)
+[2026-09-29 05:03:20] Lote 3 finalizado
+[2026-09-29 05:03:50] Procesando lote 4/5
+[2026-09-29 05:03:50] Lote 4 modelo gemma3:4b falló (timeout/hang)
+[2026-09-29 05:03:55] Lote 4 modelo gemma3n:e2b falló (timeout/hang)
+[2026-09-29 05:04:00] Lote 4 modelo llama3-groq-tool-use:latest falló (timeout/hang)
+[2026-09-29 05:04:05] Lote 4 modelo deepseek-r1-distill-llama-8b:latest falló (timeout/hang)
+[2026-09-29 05:04:10] Lote 4 finalizado
+[2026-09-29 05:04:40] Procesando lote 5/5
+[2026-09-29 05:04:40] Lote 5 modelo qwen2.5:7b falló (timeout/hang)
+[2026-09-29 05:04:45] Lote 5 modelo qwen2.5:7b-64k falló (timeout/hang)
+[2026-09-29 05:04:50] Lote 5 modelo qwen2.5:latest falló (timeout/hang)
+[2026-09-29 05:04:55] Lote 5 modelo llama3.2:3b falló (timeout/hang)
+[2026-09-29 05:05:00] Lote 5 finalizado
+[2026-09-29 05:05:30] Procesamiento completado. Resultados en /home/ia/workspace/results
+[2026-09-29 05:05:30] Lotes procesados: 5
+[2026-09-29 05:22:32] Iniciando procesamiento por lotes para modelos 20
+[2026-09-29 05:22:32] Procesando lote 1/5
+[2026-09-29 05:22:32] Lote 1 modelo hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M falló (timeout/hang)
+[2026-09-29 05:22:37] Lote 1 modelo pedrolucas/smollm3:3b-q4_k_m falló (timeout/hang)
+[2026-09-29 05:22:42] Lote 1 modelo hermes3:3b falló (timeout/hang)
+[2026-09-29 05:22:47] Lote 1 modelo hermes3-tools:latest falló (timeout/hang)
+[2026-09-29 05:22:52] Lote 1 finalizado
+[2026-09-29 05:23:22] Procesando lote 2/5
+[2026-09-29 05:23:22] Lote 2 modelo phi3:latest falló (timeout/hang)
+[2026-09-29 05:23:27] Lote 2 modelo hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M falló (timeout/hang)
+[2026-09-29 05:23:32] Lote 2 modelo wesjos/Qwen3-4B-toolcall:Q4_K_M falló (timeout/hang)
+[2026-09-29 05:23:37] Lote 2 modelo llama3.2:3b falló (timeout/hang)
+[2026-09-29 05:23:42] Lote 2 finalizado
+[2026-09-29 05:24:12] Procesando lote 3/5
+[2026-09-29 05:24:12] Lote 3 modelo jan-v3.5-4b:latest falló (timeout/hang)
+[2026-09-29 05:24:17] Lote 3 modelo qwen3.5:4b falló (timeout/hang)
+[2026-09-29 05:24:22] Lote 3 modelo batiai/gemma4-e2b:q4 falló (timeout/hang)
+[2026-09-29 05:24:27] Lote 3 modelo gemma4:e4b-it-q4_K_M falló (timeout/hang)
+[2026-09-29 05:24:32] Lote 3 finalizado
+[2026-09-29 05:25:02] Procesando lote 4/5
+[2026-09-29 05:25:02] Lote 4 modelo gemma3:4b falló (timeout/hang)
+[2026-09-29 05:25:07] Lote 4 modelo gemma3n:e2b falló (timeout/hang)
+[2026-09-29 05:25:12] Lote 4 modelo llama3-groq-tool-use:latest falló (timeout/hang)
+[2026-09-29 05:25:17] Lote 4 modelo deepseek-r1-distill-llama-8b:latest falló (timeout/hang)
+[2026-09-29 05:25:22] Lote 4 finalizado
+[2026-09-29 05:25:52] Procesando lote 5/5
+[2026-09-29 05:25:52] Lote 5 modelo qwen2.5:7b falló (timeout/hang)
+[2026-09-29 05:25:57] Lote 5 modelo qwen2.5:7b-64k falló (timeout/hang)
+[2026-09-29 05:26:02] Lote 5 modelo qwen2.5:latest falló (timeout/hang)
+[2026-09-29 05:26:07] Lote 5 modelo llama3.2:3b falló (timeout/hang)
+[2026-09-29 05:26:12] Lote 5 finalizado
+[2026-09-29 05:26:42] Procesamiento completado. Resultados en /home/ia/workspace/results
+[2026-09-29 05:26:42] Lotes procesados: 5
+[2026-09-29 05:27:02] Iniciando procesamiento por lotes para modelos 20
+[2026-09-29 05:27:02] Procesando lote 1/5
+[2026-09-29 05:27:02] Lote 1 modelo hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M falló (timeout/hang)
+[2026-09-29 05:27:07] Lote 1 modelo pedrolucas/smollm3:3b-q4_k_m falló (timeout/hang)
+[2026-09-29 05:27:12] Lote 1 modelo hermes3:3b falló (timeout/hang)
+[2026-09-29 05:27:17] Lote 1 modelo hermes3-tools:latest falló (timeout/hang)
+[2026-09-29 05:27:22] Lote 1 finalizado
+[2026-09-29 05:27:52] Procesando lote 2/5
+[2026-09-29 05:27:52] Lote 2 modelo phi3:latest falló (timeout/hang)
+[2026-09-29 05:27:57] Lote 2 modelo hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M falló (timeout/hang)
+[2026-09-29 05:28:02] Lote 2 modelo wesjos/Qwen3-4B-toolcall:Q4_K_M falló (timeout/hang)
+[2026-09-29 05:28:07] Lote 2 modelo llama3.2:3b falló (timeout/hang)
+[2026-09-29 05:28:12] Lote 2 finalizado
+[2026-09-29 05:28:42] Procesando lote 3/5
+[2026-09-29 05:28:42] Lote 3 modelo jan-v3.5-4b:latest falló (timeout/hang)
+[2026-09-29 05:28:47] Lote 3 modelo qwen3.5:4b falló (timeout/hang)
+[2026-09-29 05:28:52] Lote 3 modelo batiai/gemma4-e2b:q4 falló (timeout/hang)
+[2026-09-29 05:28:57] Lote 3 modelo gemma4:e4b-it-q4_K_M falló (timeout/hang)
+[2026-09-29 05:29:02] Lote 3 finalizado
+[2026-09-29 05:29:32] Procesando lote 4/5
+[2026-09-29 05:29:32] Lote 4 modelo gemma3:4b falló (timeout/hang)
+[2026-09-29 05:29:37] Lote 4 modelo gemma3n:e2b falló (timeout/hang)
+[2026-09-29 05:29:42] Lote 4 modelo llama3-groq-tool-use:latest falló (timeout/hang)
+[2026-09-29 05:29:47] Lote 4 modelo deepseek-r1-distill-llama-8b:latest falló (timeout/hang)
+[2026-09-29 05:29:52] Lote 4 finalizado
+[2026-09-29 05:30:22] Procesando lote 5/5
+[2026-09-29 05:30:22] Lote 5 modelo qwen2.5:7b falló (timeout/hang)
+[2026-09-29 05:30:27] Lote 5 modelo qwen2.5:7b-64k falló (timeout/hang)
+[2026-09-29 05:30:32] Lote 5 modelo qwen2.5:latest falló (timeout/hang)
+[2026-09-29 05:30:37] Lote 5 modelo llama3.2:3b falló (timeout/hang)
+[2026-09-29 05:30:42] Lote 5 finalizado
+[2026-09-29 05:31:12] Procesamiento completado. Resultados en /home/ia/workspace/results
+[2026-09-29 05:31:12] Lotes procesados: 5
+[2026-09-29 17:29:13] Iniciando procesamiento por lotes para modelos 20
+[2026-09-29 17:29:13] Procesando lote 1/5
+[2026-09-29 17:30:06] Ollama v0.34.4 detectado
+[2026-09-29 17:30:06] Iniciando procesamiento por lotes para modelos 4
+[2026-09-29 17:30:06] Procesando lote 1/1
+[2026-09-29 17:30:06]   Modelos en lote: 4
+[2026-09-29 17:30:06] Iniciando análisis con hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M
+[2026-09-29 17:30:06] Iniciando análisis con pedrolucas/smollm3:3b-q4_k_m
+[2026-09-29 17:30:06] Iniciando análisis con hermes3:3b
+[2026-09-29 17:30:06] Iniciando análisis con hermes3-tools:latest
+[2026-09-29 17:31:41] Finalizado hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M | 94.7s | prompt: 2173 tok/s | gen: 23.7 tok/s | tokens: 1926
+[2026-09-29 17:31:45] Finalizado pedrolucas/smollm3:3b-q4_k_m | 99.1s | prompt: 680 tok/s | gen: 26.0 tok/s | tokens: 273
+[2026-09-29 17:32:29] Finalizado hermes3-tools:latest | 142.4s | prompt: 590 tok/s | gen: 19.4 tok/s | tokens: 954
+[2026-09-29 17:33:05] Finalizado hermes3:3b | 178.9s | prompt: 628 tok/s | gen: 19.8 tok/s | tokens: 885
+[2026-09-29 17:33:05] Lote 1 finalizado: 4 OK, 0 timeout
+[2026-09-29 17:33:05] ============================================================
+[2026-09-29 17:33:05] RESUMEN FINAL
+[2026-09-29 17:33:05] ============================================================
+[2026-09-29 17:33:05] Total modelos: 4
+[2026-09-29 17:33:05] Completados: 4
+[2026-09-29 17:33:05] Fallidos: 0 (timeout: 0)
+[2026-09-29 17:33:05] 
+Rendimiento por modelo (OK):
+[2026-09-29 17:33:05] Modelo                                         Elapsed  Prompt tok/s  Gen tok/s  Tokens
+[2026-09-29 17:33:05] -------------------------------------------------------------------------------------
+[2026-09-29 17:33:05] hermes3-tools:latest                             142.4           590       19.4     954
+[2026-09-29 17:33:05] hermes3:3b                                       178.9           628       19.8     885
+[2026-09-29 17:33:05] pedrolucas/smollm3:3b-q4_k_m                      99.1           680       26.0     273
+[2026-09-29 17:33:05] hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M             94.7          2173       23.7    1926
+[2026-09-29 17:33:05] 
+Promedio: prompt 1018 tok/s | generación 22.2 tok/s
+[2026-09-29 17:33:05] 
+Resultados en: /home/ia/workspace/results
+[2026-09-29 17:33:05] Logs en: /home/ia/workspace/logs
+[2026-09-29 17:34:01] Ollama v0.34.4 detectado
+[2026-09-29 17:34:01] Iniciando procesamiento por lotes para modelos 20
+[2026-09-29 17:34:01] Procesando lote 1/5
+[2026-09-29 17:34:01]   Modelos en lote: 4
+[2026-09-29 17:34:01] Iniciando análisis con hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M
+[2026-09-29 17:34:01] Iniciando análisis con pedrolucas/smollm3:3b-q4_k_m
+[2026-09-29 17:34:01] Iniciando análisis con hermes3:3b
+[2026-09-29 17:34:01] Iniciando análisis con hermes3-tools:latest
+[2026-09-29 17:34:38] Finalizado hermes3-tools:latest | 37.0s | prompt: 754 tok/s | gen: 23.2 tok/s | tokens: 1075
+[2026-09-29 17:35:10] Finalizado hermes3:3b | 69.4s | prompt: 748 tok/s | gen: 23.9 tok/s | tokens: 938
+[2026-09-29 17:35:47] Finalizado hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M | 106.4s | prompt: 838 tok/s | gen: 29.9 tok/s | tokens: 1327
+[2026-09-29 17:35:50] Finalizado pedrolucas/smollm3:3b-q4_k_m | 108.9s | prompt: 765 tok/s | gen: 31.9 tok/s | tokens: 241
+[2026-09-29 17:35:50] Lote 1 finalizado: 4 OK, 0 timeout
+[2026-09-29 17:35:50] Espera 30s entre lotes...
+[2026-09-29 17:36:20] Procesando lote 2/5
+[2026-09-29 17:36:20]   Modelos en lote: 4
+[2026-09-29 17:36:20] Iniciando análisis con hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M
+[2026-09-29 17:36:20] Iniciando análisis con phi3:latest
+[2026-09-29 17:36:20] Iniciando análisis con wesjos/Qwen3-4B-toolcall:Q4_K_M
+[2026-09-29 17:36:20] Iniciando análisis con llama3.2:3b
+[2026-09-29 17:37:46] Finalizado phi3:latest | 85.8s | prompt: 380 tok/s | gen: 13.7 tok/s | tokens: 1275
+[2026-09-29 17:41:00] TIMEOUT wesjos/Qwen3-4B-toolcall:Q4_K_M (280s) — matando
+[2026-09-29 17:41:00] TIMEOUT llama3.2:3b (280s) — matando
+[2026-09-29 17:41:00] TIMEOUT hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M (280s) — matando
+[2026-09-29 17:41:00] Lote 2 finalizado: 1 OK, 3 timeout
+[2026-09-29 17:41:00] Espera 30s entre lotes...
+[2026-09-29 17:41:30] Procesando lote 3/5
+[2026-09-29 17:41:30]   Modelos en lote: 4
+[2026-09-29 17:41:30] Iniciando análisis con jan-v3.5-4b:latest
+[2026-09-29 17:41:30] Iniciando análisis con batiai/gemma4-e2b:q4
+[2026-09-29 17:41:30] Iniciando análisis con gemma4:e4b-it-q4_K_M
+[2026-09-29 17:41:30] Iniciando análisis con qwen3.5:4b
+[2026-09-29 17:46:10] TIMEOUT batiai/gemma4-e2b:q4 (280s) — matando
+[2026-09-29 17:46:10] TIMEOUT jan-v3.5-4b:latest (280s) — matando
+[2026-09-29 17:46:10] TIMEOUT qwen3.5:4b (280s) — matando
+[2026-09-29 17:46:10] TIMEOUT gemma4:e4b-it-q4_K_M (280s) — matando
+[2026-09-29 17:46:10] Lote 3 finalizado: 0 OK, 4 timeout
+[2026-09-29 17:46:10] Espera 30s entre lotes...
+[2026-09-29 17:46:40] Procesando lote 4/5
+[2026-09-29 17:46:40]   Modelos en lote: 4
+[2026-09-29 17:46:40] Iniciando análisis con gemma3:4b
+[2026-09-29 17:46:40] Iniciando análisis con gemma3n:e2b
+[2026-09-29 17:46:40] Iniciando análisis con llama3-groq-tool-use:latest
+[2026-09-29 17:46:40] Iniciando análisis con deepseek-r1-distill-llama-8b:latest
+[2026-09-29 17:48:18] Finalizado llama3-groq-tool-use:latest | 98.2s | prompt: 152 tok/s | gen: 7.6 tok/s | tokens: 547
+[2026-09-29 17:50:04] Finalizado gemma3n:e2b | 204.1s | prompt: 419 tok/s | gen: 34.9 tok/s | tokens: 2411
+[2026-09-29 17:51:20] TIMEOUT gemma3:4b (280s) — matando
+[2026-09-29 17:51:20] TIMEOUT deepseek-r1-distill-llama-8b:latest (280s) — matando
+[2026-09-29 17:51:20] Lote 4 finalizado: 2 OK, 2 timeout
+[2026-09-29 17:51:20] Espera 30s entre lotes...
+[2026-09-29 17:51:50] Procesando lote 5/5
+[2026-09-29 17:51:50]   Modelos en lote: 4
+[2026-09-29 17:51:50] Iniciando análisis con qwen2.5:7b
+[2026-09-29 17:51:50] Iniciando análisis con qwen2.5:7b-64k
+[2026-09-29 17:51:50] Iniciando análisis con qwen2.5:latest
+[2026-09-29 17:51:50] Iniciando análisis con llama3.2:3b
+[2026-09-29 17:52:31] Finalizado llama3.2:3b | 41.0s | prompt: 433 tok/s | gen: 21.2 tok/s | tokens: 643
+[2026-09-29 17:54:23] Finalizado qwen2.5:latest | 152.4s | prompt: 174 tok/s | gen: 7.7 tok/s | tokens: 688
+[2026-09-29 17:56:30] TIMEOUT qwen2.5:7b (280s) — matando
+[2026-09-29 17:56:30] TIMEOUT qwen2.5:7b-64k (280s) — matando
+[2026-09-29 17:56:30] Lote 5 finalizado: 2 OK, 2 timeout
+[2026-09-29 17:56:30] ============================================================
+[2026-09-29 17:56:30] RESUMEN FINAL
+[2026-09-29 17:56:30] ============================================================
+[2026-09-29 17:56:30] Total modelos: 20
+[2026-09-29 17:56:30] Completados: 9
+[2026-09-29 17:56:30] Fallidos: 11 (timeout: 11)
+[2026-09-29 17:56:30] 
+Rendimiento por modelo (OK):
+[2026-09-29 17:56:30] Modelo                                         Elapsed  Prompt tok/s  Gen tok/s  Tokens
+[2026-09-29 17:56:30] -------------------------------------------------------------------------------------
+[2026-09-29 17:56:30] llama3-groq-tool-use:latest                       98.2           152        7.6     547
+[2026-09-29 17:56:30] qwen2.5:latest                                   152.4           174        7.7     688
+[2026-09-29 17:56:30] phi3:latest                                       85.8           380       13.7    1275
+[2026-09-29 17:56:30] gemma3n:e2b                                      204.1           419       34.9    2411
+[2026-09-29 17:56:30] llama3.2:3b                                       41.0           433       21.2     643
+[2026-09-29 17:56:30] hermes3:3b                                        69.4           748       23.9     938
+[2026-09-29 17:56:30] hermes3-tools:latest                              37.0           754       23.2    1075
+[2026-09-29 17:56:30] pedrolucas/smollm3:3b-q4_k_m                     108.9           765       31.9     241
+[2026-09-29 17:56:30] hf.co/ggml-org/SmolLM3-3B-GGUF:Q4_K_M            106.4           838       29.9    1327
+[2026-09-29 17:56:30] 
+Promedio: prompt 518 tok/s | generación 21.6 tok/s
+[2026-09-29 17:56:30] 
+Resultados en: /home/ia/workspace/results
+[2026-09-29 17:56:30] Logs en: /home/ia/workspace/logs
