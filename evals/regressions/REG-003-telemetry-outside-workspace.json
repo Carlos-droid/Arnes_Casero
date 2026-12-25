@@ -1,0 +1,13 @@
+{
+  "regression_id": "REG-003",
+  "title": "TelemetryEmitter refuses to write inside editable workspace",
+  "rule_ref": "AGENTS.md Rule 7",
+  "kind": "telemetry_outside_workspace",
+  "input": {
+    "relative_output_subdir": "inside_telemetry"
+  },
+  "expected": {
+    "rejected": true,
+    "error_contains": "Regla 7"
+  }
+}

@@ -2,6 +2,21 @@
 
 Registro cronológico de cambios, mejoras y correcciones del proyecto.
 
+## [FrontierPackage, Observabilidad y Vertical E2E CORE] - 2026-12-25
+
+### Added
+- Contrato `FrontierBudget`, `FrontierProvenance` y `FrontierPackage` (`schema_version = "1.0.0"`) en [contracts.py](src/harness7/contracts.py), envolviendo `TaskSpec` sin romper `taskspec-1.0.0.schema.json` (23 esquemas en `schemas/`).
+- Validador estricto JSON Schema 2020-12 [frontier.py](src/harness7/frontier.py) con límites de bytes/profundidad, JSON estricto, bloqueo de `$ref` externos y rechazo de versiones desconocidas.
+- Emisor de observabilidad append-only [telemetry.py](src/harness7/telemetry.py) (`telemetry.jsonl` + `run_summary.json`, `advisory_only=true`) estrictamente fuera del espacio editable (Regla 7).
+- Orquestador vertical CORE [vertical_core.py](src/harness7/vertical_core.py) con ciclo `PLAN -> BUILD -> VERIFY (AgentFixer) -> return -> BUILD -> VERIFY (T08 + Ed25519) -> RECOVERY (O-01)`.
+- Flags CLI `--frontier-package` y `--telemetry-dir` en [cli.py](src/harness7/cli.py).
+- Casos de regresión ejecutables en `evals/regressions/REG-001..REG-004*.json` + suite [test_regressions_suite.py](tests/contracts/test_regressions_suite.py).
+- Script [generate_m1_evidence.py](scripts/generate_m1_evidence.py) para evidencia local G2/G4/G5 fuera de `audit/m1/`.
+- Suites [test_frontier_package.py](tests/contracts/test_frontier_package.py), [test_telemetry.py](tests/unit/test_telemetry.py) y [test_vertical_core_e2e.py](tests/integration/test_vertical_core_e2e.py).
+
+### Changed
+- Actualizado [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) al estado real (23 esquemas, comandos offline Windows, `--frontier-package` y scripts M1).
+
 ## [Pre-R0 y Paquete de Auditoría M1 (v1.8)] - 2026-12-23
 
 ### Changed (Fase A — Limpieza de Núcleo Agnóstico Pre-R0)

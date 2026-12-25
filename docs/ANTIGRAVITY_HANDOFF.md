@@ -1,11 +1,16 @@
 # Instrucciones de trabajo para Antigravity (Arnés 7.1.5)
 
-1. Lee `docs/SPEC_ARNES_7_1_5.md` y `AGENTS.md` antes de modificar código.
-2. Verifica que todos los archivos del núcleo (`crypto.py`, `contracts.py`, `canonical/`, `store.py`, `acceptance.py`, `policy.py`, `supervisor.py`, `worker.py`, `recovery.py`, `controller.py`, `oracles/g02.py`, `verifier.py`, `aggregator.py`, `promotion.py`) estén colocados en `src/harness7/`.
-3. Ejecuta `python scripts/gen_schemas.py` para materializar los 15 JSON Schema 2020-12 en `schemas/`.
-4. Ejecuta la puerta de calidad obligatoria:
-   - `ruff check src plugins tests scripts`
-   - `black --check --line-length 88 src plugins tests scripts`
-   - `mypy --strict src plugins tests scripts`
-   - `pytest -q`
-5. Solo cuando CORE esté en verde (`V-01..V-14`, `A-01..A-04`, `PG-01..PG-05`), implementa el plugin `plugins/animation/` (Three.js empaquetado localmente sin CDN + Playwright móvil `390x844`).
+1. Lee [SPEC_ARNES_7_1_5.md](SPEC_ARNES_7_1_5.md), [SPEC_AUDITORIA_M1_V1_8_ANTIGRAVITY.md](SPEC_AUDITORIA_M1_V1_8_ANTIGRAVITY.md) y [AGENTS.md](../AGENTS.md) antes de modificar código.
+2. Verifica que el núcleo agnóstico en `src/harness7/` no importe `plugins.*` (`tests/architecture/test_core_is_domain_agnostic.py`).
+3. Ejecuta `.venv\Scripts\python.exe scripts/gen_schemas.py` para materializar los **23 JSON Schema 2020-12** en `schemas/` (incluyendo `frontierpackage-1.0.0.schema.json`).
+4. Ejecuta la puerta de calidad obligatoria (compatible offline en Windows):
+   - `.venv\Scripts\python.exe scripts/audit_m1_tools.py checksums --verify`
+   - `.venv\Scripts\ruff.exe check src plugins tests scripts evals`
+   - `.venv\Scripts\black.exe --check --line-length 88 src plugins tests scripts evals`
+   - `.venv\Scripts\mypy.exe --strict src plugins tests scripts evals`
+   - `.venv\Scripts\pytest.exe -q`
+5. Para ejecutar una vertical gobernada desde un paquete frontera → arnés:
+   - `.venv\Scripts\python.exe -m harness7.cli --frontier-package <ruta.json> --work-dir <work> --telemetry-dir <tel_fuera_de_work> --runtime antigravity`
+6. Para generar evidencia local M1 (G2/G4/G5) y congelar `R0` fuera de `audit/m1/`:
+   - `.venv\Scripts\python.exe scripts/generate_m1_evidence.py`
+   - `.venv\Scripts\python.exe scripts/audit_m1_tools.py freeze-r0`

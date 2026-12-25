@@ -14,6 +14,7 @@ from harness7.contracts import (
     ControllerDecision,
     EvidenceBundle,
     ExecutorLedger,
+    FrontierPackage,
     IngestionLimits,
     PluginManifest,
     PromotionResult,
@@ -54,6 +55,7 @@ SCHEMA_MODELS: list[tuple[type[BaseModel], str, str]] = [
     (VisualObservation, "visualobservation", "1.0.0"),
     (PluginManifest, "pluginmanifest", "1.0.0"),
     (TaskSpec, "taskspec", "1.0.0"),
+    (FrontierPackage, "frontierpackage", "1.0.0"),
 ]
 
 
