@@ -2,6 +2,12 @@
 
 Registro cronológico de cambios, mejoras y correcciones del proyecto.
 
+## [Benchmark v5 FINAL] - 2026-12-25 — `exp05-live` en CachyOS
+
+### Added
+- Informe [BENCHMARK_CACHYOS_V5_FINAL_2026-12-25.md](BENCHMARK_CACHYOS_V5_FINAL_2026-12-25.md) con la corrida `exp05-live` (commit `00e9c8f`, Arnés 7.1.5 `live`, DeepSeek, 300 s): `arnes7` acredita 4/4 en el primer intento, `mini-swe-agent` mantiene 4/4 en su artefacto y comparativa exp04 → exp05.
+- Copias crudas en [reports/2026-12-25-exp05-live/](reports/2026-12-25-exp05-live/): [COMPARATIVA_FINAL.md](reports/2026-12-25-exp05-live/COMPARATIVA_FINAL.md) y [benchmark_report.json](reports/2026-12-25-exp05-live/benchmark_report.json).
+
 ## [FrontierPackage, Observabilidad y Vertical E2E CORE] - 2026-12-25
 
 ### Added

@@ -11,6 +11,7 @@ Centro de documentación versionado del proyecto para registrar cambios, mejoras
 - **Benchmark v2 LIVE (2026-12-16):** corrida con Arnés 7.1.5 en modo `live`, DeepSeek, workspaces en `/tmp` y timeout de 300 s; resultados y diagnóstico en [BENCHMARK_CACHYOS_V2_LIVE_RESULTADOS_2026-12-16.md](BENCHMARK_CACHYOS_V2_LIVE_RESULTADOS_2026-12-16.md), con los informes crudos en [reports/](reports/README.md).
 - **Benchmark v3 LIVE_LOOP (2026-12-16):** corrida `exp03-live` con el bucle cerrado `LIVE_REMOTE`, `seal_html_csp` y netns automático; resultados y comparación con exp02 en [BENCHMARK_CACHYOS_V3_LIVE_LOOP_RESULTADOS_2026-12-16.md](BENCHMARK_CACHYOS_V3_LIVE_LOOP_RESULTADOS_2026-12-16.md).
 - **Benchmark v4 FINAL (2026-12-16):** corrida `exp04-live` (commit `f3e3fce`) con antitruncado, `runtime_samples` y contrato de Reset; tabla final y comparativa exp03 → exp04 en [BENCHMARK_CACHYOS_V4_FINAL_2026-12-16.md](BENCHMARK_CACHYOS_V4_FINAL_2026-12-16.md).
+- **Benchmark v5 FINAL (2026-12-25):** corrida `exp05-live` (commit `00e9c8f`) con contrato AN-02 reforzado; `arnes7` acredita 4/4 en el primer intento y comparativa exp04 → exp05 en [BENCHMARK_CACHYOS_V5_FINAL_2026-12-25.md](BENCHMARK_CACHYOS_V5_FINAL_2026-12-25.md).
 - **Auditoría M1 v1.8 Consolidada (2026-12-23):** especificación maestra de limpieza Pre-R0 (`PRE-01..PRE-05`) y paquete de auditoría independiente M1 (`G1..G6`, `R0..R9`) sobre el commit `8adf667` en [SPEC_AUDITORIA_M1_V1_8_ANTIGRAVITY.md](SPEC_AUDITORIA_M1_V1_8_ANTIGRAVITY.md). Estado: `INSUFFICIENT` (preparación documental).
 
 ## Estructura
@@ -24,6 +25,7 @@ Centro de documentación versionado del proyecto para registrar cambios, mejoras
 | [BENCHMARK_CACHYOS_V2_LIVE_RESULTADOS_2026-12-16.md](BENCHMARK_CACHYOS_V2_LIVE_RESULTADOS_2026-12-16.md) | Resultados de la corrida v2 LIVE con Arnés 7.1.5, DeepSeek y 300 s; diagnóstico por brazo y límites de aislamiento. |
 | [BENCHMARK_CACHYOS_V3_LIVE_LOOP_RESULTADOS_2026-12-16.md](BENCHMARK_CACHYOS_V3_LIVE_LOOP_RESULTADOS_2026-12-16.md) | Resultados de `exp03-live`: intentos/retornos del bucle cerrado, `seal_html_csp`, netns y comparativa exp02 vs exp03. |
 | [BENCHMARK_CACHYOS_V4_FINAL_2026-12-16.md](BENCHMARK_CACHYOS_V4_FINAL_2026-12-16.md) | Resultados finales de `exp04-live`: tabla final 4/4 de mini-swe-agent, 3/4 de arnes7 y comparativa exp03 → exp04. |
+| [BENCHMARK_CACHYOS_V5_FINAL_2026-12-25.md](BENCHMARK_CACHYOS_V5_FINAL_2026-12-25.md) | Resultados finales de `exp05-live`: 4/4 de arnes7 en el primer intento, 4/4 del artefacto de mini-swe-agent y comparativa exp04 → exp05. |
 | [reports/](reports/README.md) | Copias crudas de los informes de ejecución (`COMPARATIVA_FINAL.md`, `benchmark_report.json`). |
 | [ANTIGRAVITY_HANDOFF.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/ANTIGRAVITY_HANDOFF.md) | Guía de arranque y puerta de calidad obligatoria. |
 | [CHANGELOG.md](file:///c:/Users/carlo/Documents/Proyectos_Phyton/Arnes_7_1/docs/CHANGELOG.md) | Historial cronológico de cambios, mejoras y correcciones. |
