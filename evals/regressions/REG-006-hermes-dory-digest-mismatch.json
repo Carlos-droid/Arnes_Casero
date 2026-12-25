@@ -1,0 +1,28 @@
+{
+  "regression_id": "REG-006",
+  "title": "HD-02 rejects tampered output_sha256",
+  "rule_ref": "AGENTS.md Rule 5 / HD-02",
+  "kind": "hermes_dory_digest_mismatch",
+  "input": {
+    "spec": {
+      "schema_version": "1.0.0",
+      "task_ref": "DORY-PILOT-01",
+      "allow_network": false,
+      "items": [
+        {
+          "item_id": "item-1",
+          "source_ref": "a.txt",
+          "value": "alpha"
+        }
+      ]
+    },
+    "tampered_output_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "expected": {
+    "verdict": "FAIL",
+    "categories": [
+      "OUTPUT_DIGEST_MISMATCH"
+    ]
+  }
+}
+

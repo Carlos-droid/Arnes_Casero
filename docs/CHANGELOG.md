@@ -2,6 +2,16 @@
 
 Registro cronológico de cambios, mejoras y correcciones del proyecto.
 
+## [HERMES-DORY-01 / DORY-PILOT-01] - 2026-12-25
+
+### Added
+- Plugin desacoplado `plugins/hermes_dory/` sin tocar `src/harness7/`:
+  - [ontology.json](plugins/hermes_dory/ontology.json) y [ontology.py](plugins/hermes_dory/ontology.py) (3 criterios `HD-01..HD-03`, 8 categorías disjuntas, 6 eventos `PILOT_*`).
+  - [manifest.json](plugins/hermes_dory/manifest.json), [schema.py](plugins/hermes_dory/schema.py), [oracles.py](plugins/hermes_dory/oracles.py), [fixer.py](plugins/hermes_dory/fixer.py), [runner.py](plugins/hermes_dory/runner.py) y [README.md](plugins/hermes_dory/README.md).
+- Regresiones ejecutables `evals/regressions/REG-005-hermes-dory-reject-network.json` y `evals/regressions/REG-006-hermes-dory-digest-mismatch.json`, conectadas a [test_regressions_suite.py](tests/contracts/test_regressions_suite.py).
+- Script empírico reproducible [run_dory_pilot_empirical.py](scripts/run_dory_pilot_empirical.py) (escenarios `E-HD-1..E-HD-4`, `acceptance_level="advisory_structural"`).
+- Suites reales de ontología, manifiesto, esquema, oráculos, fixer y piloto (`test_hermes_dory_*.py`).
+
 ## [Benchmark v5 FINAL] - 2026-12-25 — `exp05-live` en CachyOS
 
 ### Added

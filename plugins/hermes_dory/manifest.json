@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "plugin_id": "hermes_dory",
+  "version": "1.0.0",
+  "application_id": "hermes_dory",
+  "profile_id": "hermes_dory",
+  "allowed_data_classes": [
+    "public",
+    "internal"
+  ],
+  "tools": [
+    {
+      "name": "hermes_dory.execute_pilot",
+      "version": "1.0.0",
+      "operation": "WRITE",
+      "resource_class": "FILE",
+      "idempotent": true,
+      "allowed_phases": [
+        "BUILD"
+      ]
+    },
+    {
+      "name": "hermes_dory.validate",
+      "version": "1.0.0",
+      "operation": "VALIDATE",
+      "resource_class": "FILE",
+      "idempotent": true,
+      "allowed_phases": [
+        "VERIFY"
+      ]
+    }
+  ],
+  "assets_sha256": {},
+  "can_modify_trust_policy": false,
+  "can_modify_acceptance_catalog": false
+}
+

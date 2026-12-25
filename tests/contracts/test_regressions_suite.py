@@ -13,6 +13,11 @@ from harness7.frontier import (
 from harness7.learning import run_regression_case
 from harness7.recovery import reconcile_unknown_effect
 from harness7.telemetry import TelemetryEmitter, TelemetryError
+from plugins.hermes_dory.oracles import (
+    validate_spec_contract,
+    verify_pilot_output_integrity,
+)
+from plugins.hermes_dory.schema import HermesDorySpec, build_reference_output
 
 REGRESSIONS_DIR = Path(__file__).resolve().parents[2] / "evals" / "regressions"
 
@@ -88,6 +93,25 @@ def _evaluate_regression(kind: str, payload: dict[str, Any]) -> dict[str, Any]:
                 and r_unx.requires_human_escalation
                 and not r_unx.allow_retry
             ),
+        }
+
+    if kind == "hermes_dory_reject_network":
+        spec = HermesDorySpec.model_validate(payload["spec"])
+        res = validate_spec_contract(spec)
+        return {
+            "verdict": res.verdict.value,
+            "categories": sorted({d.category for d in res.detections}),
+        }
+
+    if kind == "hermes_dory_digest_mismatch":
+        spec = HermesDorySpec.model_validate(payload["spec"])
+        out = build_reference_output(spec).model_copy(
+            update={"output_sha256": str(payload["tampered_output_sha256"])}
+        )
+        res = verify_pilot_output_integrity(spec, out)
+        return {
+            "verdict": res.verdict.value,
+            "categories": sorted({d.category for d in res.detections}),
         }
 
     raise AssertionError(f"Tipo de regresión no soportado: {kind}")

@@ -1,0 +1,33 @@
+{
+  "regression_id": "REG-005",
+  "title": "HD-01 rejects allow_network=true and duplicate item_id",
+  "rule_ref": "AGENTS.md Rule 5 / HD-01",
+  "kind": "hermes_dory_reject_network",
+  "input": {
+    "spec": {
+      "schema_version": "1.0.0",
+      "task_ref": "HERMES-DORY-01",
+      "allow_network": true,
+      "items": [
+        {
+          "item_id": "dup-1",
+          "source_ref": "a.txt",
+          "value": "one"
+        },
+        {
+          "item_id": "dup-1",
+          "source_ref": "b.txt",
+          "value": "two"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "verdict": "FAIL",
+    "categories": [
+      "DUPLICATE_ITEM_ID",
+      "SPEC_NETWORK_FORBIDDEN"
+    ]
+  }
+}
+

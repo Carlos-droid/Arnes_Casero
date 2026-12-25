@@ -1,0 +1,80 @@
+{
+  "ontology_id": "hermes_dory",
+  "version": "1.0.0",
+  "task_refs": [
+    "HERMES-DORY-01",
+    "DORY-PILOT-01"
+  ],
+  "criteria": {
+    "HD-01": {
+      "phase": "PLAN",
+      "oracle": "validate_spec_contract",
+      "categories": [
+        "SPEC_NETWORK_FORBIDDEN",
+        "DUPLICATE_ITEM_ID",
+        "PATH_ESCAPE"
+      ]
+    },
+    "HD-02": {
+      "phase": "VERIFY",
+      "oracle": "verify_pilot_output_integrity",
+      "categories": [
+        "MISSING_PILOT_ITEM",
+        "UNEXPECTED_PILOT_ITEM",
+        "OUTPUT_DIGEST_MISMATCH"
+      ]
+    },
+    "HD-03": {
+      "phase": "VERIFY",
+      "oracle": "verify_no_forbidden_side_effects",
+      "categories": [
+        "TELEMETRY_WORKSPACE_LEAK",
+        "SECRET_LEAK"
+      ]
+    }
+  },
+  "telemetry_events": {
+    "PILOT_PLAN_VERIFIED": [
+      "task_ref",
+      "item_count",
+      "manifest_sha256",
+      "hd01_verdict"
+    ],
+    "PILOT_BUILD_COMPLETED": [
+      "output_sha256",
+      "record_count",
+      "injected_fault"
+    ],
+    "PILOT_VERIFY_FAILED": [
+      "failed_criteria",
+      "categories",
+      "diagnosis_advisory_only"
+    ],
+    "PILOT_RETURN_TO_BUILD": [
+      "reason"
+    ],
+    "PILOT_VERIFY_PASSED": [
+      "hd02_verdict",
+      "hd03_verdict",
+      "output_sha256"
+    ],
+    "PILOT_ABORTED": [
+      "reason",
+      "categories"
+    ]
+  },
+  "secret_patterns": [
+    "sk-",
+    "BEGIN PRIVATE KEY",
+    "BEGIN OPENSSH PRIVATE KEY",
+    "DEEPSEEK_API_KEY=",
+    "OPENAI_API_KEY=",
+    "AWS_SECRET_ACCESS_KEY="
+  ],
+  "forbidden_workspace_files": [
+    "telemetry.jsonl",
+    "run_summary.json",
+    "learning.sqlite"
+  ]
+}
+
